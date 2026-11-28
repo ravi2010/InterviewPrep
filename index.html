@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6-Week SWE Interview Prep &amp; H-1B Job Search Hub (2027)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style id="app-base-style">
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .session-done .session-title {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+
+  <!-- Full-Screen Login Gate (First Page on Load) -->
+  <div id="auth-gate" class="min-h-screen flex items-center justify-center p-4 bg-slate-50">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-lg max-w-sm w-full p-6 sm:p-7">
+      <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-sm mb-4">
+        🔒
+      </div>
+      <h1 class="text-xl font-bold text-slate-900 tracking-tight">6-Week SWE Prep Hub</h1>
+      <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+        Private workspace. Enter your password to open the study plan and tracker.
+      </p>
+      <form id="auth-form" class="mt-5 space-y-3.5">
+        <div>
+          <label for="auth-password" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+          <input id="auth-password" type="password" required autocomplete="current-password" placeholder="Enter password" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+          <input id="auth-remember" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+          Remember on this device
+        </label>
+        <button type="submit" class="w-full py-2.5 px-4 text-sm font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition">
+          Sign In
+        </button>
+        <p id="auth-error" class="text-xs text-rose-600 hidden"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App Shell (Hidden Until Authenticated) -->
+  <div id="app-shell" class="hidden">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+            6-Week SWE Prep &amp; H-1B Hub
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Java · Spring Boot · Kafka · Bellevue/Seattle March 2027 H-1B Sprint
+          </p>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="btn-export" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition whitespace-nowrap">
+            Copy Summary
+          </button>
+          <button id="btn-backup-save" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition whitespace-nowrap">
+            Save JSON
+          </button>
+          <button id="btn-backup-load" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition whitespace-nowrap">
+            Load JSON
+          </button>
+          <input id="input-backup-file" type="file" accept=".json,application/json" class="hidden">
+          <button id="btn-sheet-sync" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition whitespace-nowrap">
+            <span>Sheet Sync</span>
+            <span id="sync-dot" class="inline-block w-2 h-2 rounded-full bg-slate-400"></span>
+          </button>
+          <button id="btn-gemini-settings" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition whitespace-nowrap">
+            Gemini Coach
+          </button>
+          <button id="btn-lock-export" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200 transition whitespace-nowrap">
+            Encrypt HTML
+          </button>
+          <button id="btn-sign-out" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition whitespace-nowrap">
+            Lock
+          </button>
+          <button id="btn-reset-open" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition whitespace-nowrap">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress & Readiness Dashboard Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-4">
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-600">
+            <span>Completed</span>
+            <span id="stat-overall-pct" class="font-semibold text-indigo-700">0%</span>
+          </div>
+          <div class="w-full bg-slate-200 h-2 rounded-full mt-2 overflow-hidden">
+            <div id="bar-overall" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div id="stat-overall-count" class="text-xs text-slate-500 mt-1.5">0 / 57 sessions</div>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-600">
+            <span>Readiness</span>
+            <span id="stat-ready-pct" class="font-semibold text-teal-700">0%</span>
+          </div>
+          <div class="w-full bg-slate-200 h-2 rounded-full mt-2 overflow-hidden">
+            <div id="bar-ready" class="bg-teal-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div id="stat-ready-detail" class="text-xs text-slate-500 mt-1.5">0 ready · 0 shaky</div>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-600">
+            <span>HLD</span>
+            <span id="stat-hld-count" class="font-semibold text-emerald-700">0 / 18</span>
+          </div>
+          <div class="w-full bg-slate-200 h-2 rounded-full mt-2 overflow-hidden">
+            <div id="bar-hld" class="bg-emerald-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="text-xs text-slate-500 mt-1.5">3/wk + 4 mocks</div>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-600">
+            <span>LLD</span>
+            <span id="stat-lld-count" class="font-semibold text-amber-700">0 / 12</span>
+          </div>
+          <div class="w-full bg-slate-200 h-2 rounded-full mt-2 overflow-hidden">
+            <div id="bar-lld" class="bg-amber-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="text-xs text-slate-500 mt-1.5">Java OOP + 2 mocks</div>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 col-span-2 sm:col-span-1">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-600">
+            <span>Coding</span>
+            <span id="stat-dsa-count" class="font-semibold text-blue-700">0 / 12</span>
+          </div>
+          <div class="w-full bg-slate-200 h-2 rounded-full mt-2 overflow-hidden">
+            <div id="bar-dsa" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="text-xs text-slate-500 mt-1.5">46 problems + 2 mocks</div>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="flex gap-1 mt-4 border-b border-slate-200 -mb-4 overflow-x-auto" aria-label="Main sections">
+        <button type="button" data-tab="plan" class="nav-tab px-4 py-2.5 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-700 whitespace-nowrap">
+          6-Week Study Plan
+        </button>
+        <button type="button" data-tab="companies" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">
+          Target Companies
+        </button>
+        <button type="button" data-tab="scripts" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">
+          Scripts &amp; Checklists
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 pb-16">
+
+    <!-- TAB 1: 6-WEEK STUDY PLAN -->
+    <section id="view-plan">
+      <!-- Filters Bar -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 mb-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="week-filters" role="group" aria-label="Filter by week">
+            <button type="button" data-week="all" class="week-pill px-3 py-1.5 text-xs font-semibold rounded-full bg-slate-900 text-white">All Weeks</button>
+            <button type="button" data-week="1" class="week-pill px-3 py-1.5 text-xs font-medium rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200">Week 1</button>
+            <button type="button" data-week="2" class="week-pill px-3 py-1.5 text-xs font-medium rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200">Week 2</button>
+            <button type="button" data-week="3" class="week-pill px-3 py-1.5 text-xs font-medium rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200">Week 3</button>
+            <button type="button" data-week="4" class="week-pill px-3 py-1.5 text-xs font-medium rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200">Week 4</button>
+            <button type="button" data-week="5" class="week-pill px-3 py-1.5 text-xs font-medium rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200">Week 5</button>
+            <button type="button" data-week="6" class="week-pill px-3 py-1.5 text-xs font-medium rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200">Week 6</button>
+          </div>
+          <div class="flex items-center gap-4">
+            <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
+              <input id="toggle-shaky-only" type="checkbox" class="rounded border-slate-300 text-rose-600 focus:ring-rose-500">
+              Weak spots only
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
+              <input id="toggle-hide-done" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+              Hide completed
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100" id="track-filters" role="group" aria-label="Filter by track">
+          <button type="button" data-track="all" class="track-pill px-3 py-1 text-xs font-semibold rounded-lg bg-indigo-100 text-indigo-800">All Tracks (57)</button>
+          <button type="button" data-track="HLD" class="track-pill px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-emerald-50">System Design (18)</button>
+          <button type="button" data-track="LLD" class="track-pill px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-amber-50">Low-Level Design (12)</button>
+          <button type="button" data-track="DSA" class="track-pill px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-50">Coding &amp; DSA (12)</button>
+          <button type="button" data-track="CORE" class="track-pill px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-purple-50">Stack &amp; Behavioral (6)</button>
+          <button type="button" data-track="AI" class="track-pill px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-cyan-50">AI Fluency (3)</button>
+          <button type="button" data-track="JOBS" class="track-pill px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-rose-50">Job Search (6)</button>
+        </div>
+      </div>
+
+      <!-- Sessions Container -->
+      <div id="sessions-container" class="space-y-6"></div>
+    </section>
+
+    <!-- TAB 2: TARGET COMPANIES -->
+    <section id="view-companies" class="hidden">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Bellevue &amp; Seattle H-1B Sponsor Tracker</h2>
+            <p class="text-xs text-slate-600 mt-0.5">Grounded in FY 2026 DOL/USCIS filings. Update application status as she applies.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-medium">
+            <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Applied: <strong id="pipe-applied">0</strong></span>
+            <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800">Screening: <strong id="pipe-screening">0</strong></span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Interviewing: <strong id="pipe-interviewing">0</strong></span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Offer: <strong id="pipe-offer">0</strong></span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="company-search" type="text" placeholder="Search company, location, or stack..." class="flex-1 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <select id="company-tier-filter" class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Tiers (39 Companies)</option>
+            <option value="Tier 1A">Tier 1A · Fintech &amp; Insurance (Domain Match)</option>
+            <option value="Tier 1B">Tier 1B · Bellevue Practical Enterprise</option>
+            <option value="Tier 2">Tier 2 · Fast-Loop Consulting &amp; IT Backup</option>
+            <option value="Tier 3">Tier 3 · Cap-Exempt Bridge (No Lottery)</option>
+            <option value="Tier 4">Tier 4 · High-Pay Big Tech Stretch</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="companies-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 3: SCRIPTS & CHECKLISTS -->
+    <section id="view-scripts" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl border border-slate-200 p-5">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div>
+              <span class="inline-block px-2 py-0.5 text-xs font-semibold rounded bg-indigo-100 text-indigo-800 mb-1">Early Dec 2026</span>
+              <h3 class="text-base font-bold text-slate-900">Internal Check: Mutual of Omaha</h3>
+            </div>
+            <button type="button" data-copy-target="script-internal" class="btn-copy px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100">Copy</button>
+          </div>
+          <p id="script-internal" class="text-sm text-slate-700 bg-slate-50 rounded-lg p-3.5 border border-slate-200 leading-relaxed">
+            "I really enjoy my work on the team and want to stay long-term. Because my current L-2S work authorization will be affected when my spouse transitions to H-1B in October 2027, I wanted to check early whether Mutual of Omaha can register me as an existing employee in the March 2027 H-1B lottery."
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div>
+              <span class="inline-block px-2 py-0.5 text-xs font-semibold rounded bg-emerald-100 text-emerald-800 mb-1">External Call #1</span>
+              <h3 class="text-base font-bold text-slate-900">Recruiter Sponsorship Check</h3>
+            </div>
+            <button type="button" data-copy-target="script-recruiter" class="btn-copy px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100">Copy</button>
+          </div>
+          <p id="script-recruiter" class="text-sm text-slate-700 bg-slate-50 rounded-lg p-3.5 border border-slate-200 leading-relaxed">
+            "I currently have unrestricted work authorization in the U.S. on L-2S status through early October 2027, so I can start immediately with no transfer delay. To make sure our timelines align, is this team open to registering me in the upcoming March 2027 H-1B lottery?"
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl border border-slate-200 p-5">
+          <h3 class="text-base font-bold text-slate-900 mb-3">45-Minute System Design Pacing Clock</h3>
+          <ol class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex gap-3"><span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 h-fit whitespace-nowrap">0–5m</span><span><strong>Scope:</strong> Clarify 3 core features, QPS, latency target, and consistency needs.</span></li>
+            <li class="flex gap-3"><span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 h-fit whitespace-nowrap">5–10m</span><span><strong>Contracts:</strong> Write 2–3 REST endpoints, core DB tables, and primary keys.</span></li>
+            <li class="flex gap-3"><span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-800 text-white h-fit whitespace-nowrap">10–25m</span><span><strong>Core Architecture:</strong> Draw end-to-end flow (Gateway, Spring Boot, DB, Redis, Kafka). Finish a working design by minute 25.</span></li>
+            <li class="flex gap-3"><span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800 h-fit whitespace-nowrap">25–40m</span><span><strong>Deep Dives:</strong> Pick 2 bottlenecks (idempotency keys, transactional outbox, sharding, hot keys, retries/DLQ, locking).</span></li>
+            <li class="flex gap-3"><span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-800 h-fit whitespace-nowrap">40–45m</span><span><strong>Wrap-Up:</strong> Key metrics, alerts (Kafka lag, p99 latency, 5xx rate), and trade-offs.</span></li>
+          </ol>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5">
+          <h3 class="text-base font-bold text-slate-900 mb-3">5-Point Mock Interview Grading Rubric</h3>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li><strong>1. Drove the clock:</strong> Announced transitions and finished a working design by minute 25 without waiting to be prompted.</li>
+            <li><strong>2. Justified every box:</strong> Explained <em>why</em> each DB, cache, or queue fits the workload and named 1 rejected alternative.</li>
+            <li><strong>3. Grounded data &amp; scale:</strong> Defined concrete tables, keys, and rough QPS/storage math.</li>
+            <li><strong>4. Proactively handled failures:</strong> Addressed retries, duplicate events (idempotency), DLQs, timeouts, or concurrency locks.</li>
+            <li><strong>5. Kept it practical:</strong> Avoided over-engineering and closed with clear observability/monitoring signals.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <h3 class="text-base font-bold text-slate-900 mb-2">How Progress Storage &amp; Sharing Works</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          All checkboxes, confidence ratings, personal notes, and company statuses are saved in this browser's <strong>localStorage</strong> (nothing is sent to any external server). To back up or move progress to another device, click <strong>Save JSON</strong> in the top bar and import that file with <strong>Load JSON</strong> on the other device.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Live Gemini AI Interview Coach Modal -->
+  <div id="gemini-modal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-3 sm:p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="gemini-modal-title">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="gemini-modal-title" class="text-sm sm:text-base font-bold truncate">Gemini Interactive Interview Coach</h3>
+          <p id="gemini-modal-sub" class="text-xs text-slate-300 truncate">Interactive Q&amp;A and readiness check</p>
+        </div>
+        <button id="btn-gemini-close" type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-700 hover:bg-slate-600 text-white">Close</button>
+      </div>
+
+      <!-- Optional API Key Config Strip -->
+      <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center gap-2">
+        <div class="flex-1 flex items-center gap-2">
+          <input id="gemini-api-key" type="password" placeholder="Optional: Paste Gemini API key for live in-app Q&A..." class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <button id="btn-save-key" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white hover:bg-slate-700 whitespace-nowrap">Save Key</button>
+        </div>
+        <button id="btn-copy-modal-prompt" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 whitespace-nowrap">Copy Prompt for Gemini Web</button>
+      </div>
+
+      <!-- Chat Transcript -->
+      <div id="gemini-chat-log" class="flex-1 overflow-y-auto p-5 space-y-3 bg-white min-h-[240px]"></div>
+
+      <!-- Input Row -->
+      <div class="p-4 bg-slate-50 border-t border-slate-200 flex gap-2">
+        <textarea id="gemini-user-input" rows="2" placeholder="Type her answer or ask a follow-up question..." class="flex-1 px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+        <button id="btn-gemini-send" type="button" class="px-4 py-2 text-sm font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50 self-end">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Sheets Cloud Sync Modal -->
+  <div id="sync-modal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-3 sm:p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-3.5 bg-teal-900 text-white flex items-center justify-between gap-2">
+        <div>
+          <h3 id="sync-modal-title" class="text-sm sm:text-base font-bold">Google Sheets Cloud Sync (5-Min Setup)</h3>
+          <p id="sync-status-text" class="text-xs text-teal-200">Not connected · Saving locally in browser</p>
+        </div>
+        <button id="btn-sync-close" type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-teal-800 hover:bg-teal-700 text-white">Close</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-4 text-sm">
+        <!-- Connection Form -->
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3">
+          <div>
+            <label for="sync-url-input" class="block text-xs font-semibold text-slate-700 mb-1">Google Apps Script Web App URL</label>
+            <input id="sync-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <div class="flex-1">
+              <label for="sync-token-input" class="block text-xs font-semibold text-slate-700 mb-1">Optional Shared Passcode (must match script)</label>
+              <input id="sync-token-input" type="password" placeholder="e.g. our-secret-2027" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+            <div class="flex items-end gap-2">
+              <button id="btn-sync-save-cfg" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-teal-700 text-white hover:bg-teal-800 whitespace-nowrap">Save &amp; Connect</button>
+              <button id="btn-sync-pull" type="button" class="px-3 py-2 text-xs font-medium rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 whitespace-nowrap">Pull</button>
+              <button id="btn-sync-push" type="button" class="px-3 py-2 text-xs font-medium rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 whitespace-nowrap">Push</button>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500">Once connected, every checkbox, confidence rating, note, and company status auto-syncs to your shared Google Sheet (1.5s debounce).</p>
+        </div>
+
+        <!-- 4-Step Setup Guide -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wide text-slate-700">One-Time Setup in Google Sheets</h4>
+            <button id="btn-copy-apps-script" type="button" class="px-3 py-1 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">Copy Apps Script Code</button>
+          </div>
+          <ol class="list-decimal pl-5 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+            <li>Create a new blank Google Sheet in Google Drive (e.g., <strong>SWE Prep Tracker DB</strong>).</li>
+            <li>Click <strong>Extensions → Apps Script</strong>, delete any starter code, and paste the script below (optionally set <code>SECRET_TOKEN</code> on line 1).</li>
+            <li>Click <strong>Deploy → New deployment → Web app</strong>. Set <em>Execute as</em>: <strong>Me</strong>, and <em>Who has access</em>: <strong>Anyone</strong>, then click <strong>Deploy</strong> and authorize.</li>
+            <li>Copy the <strong>Web app URL</strong> (ends in <code>/exec</code>), paste it above on both your and your wife's browsers, and click <strong>Save &amp; Connect</strong>.</li>
+          </ol>
+          <pre id="apps-script-code" class="bg-slate-900 text-slate-100 text-xs p-3.5 rounded-xl overflow-x-auto leading-relaxed font-mono select-all">const SECRET_TOKEN = ''; // Optional: set a passcode like 'prep2027'
+
+function getOrCreateSheet(ss, name) {
+  return ss.getSheetByName(name) || ss.insertSheet(name);
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  const token = (e && e.parameter && e.parameter.token) || '';
+  if (SECRET_TOKEN &amp;&amp; token !== SECRET_TOKEN) {
+    return jsonOut({ ok: false, error: 'Invalid passcode' });
+  }
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = getOrCreateSheet(ss, 'State');
+  const raw = sheet.getRange('A1').getValue();
+  const updatedAt = sheet.getRange('B1').getValue() || '';
+  return jsonOut({ ok: true, data: raw ? JSON.parse(raw) : null, updatedAt: String(updatedAt) });
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents);
+    if (SECRET_TOKEN &amp;&amp; (body.token || '') !== SECRET_TOKEN) {
+      return jsonOut({ ok: false, error: 'Invalid passcode' });
+    }
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const stateSheet = getOrCreateSheet(ss, 'State');
+    const now = new Date().toISOString();
+    stateSheet.getRange('A1').setValue(JSON.stringify(body.data));
+    stateSheet.getRange('B1').setValue(now);
+
+    // Also mirror readable rows into a Summary tab
+    if (body.summaryRows &amp;&amp; body.summaryRows.length) {
+      const sumSheet = getOrCreateSheet(ss, 'Summary');
+      sumSheet.clearContents();
+      sumSheet.getRange(1, 1, body.summaryRows.length, body.summaryRows[0].length)
+        .setValues(body.summaryRows);
+    }
+    return jsonOut({ ok: true, updatedAt: now });
+  } catch (err) {
+    return jsonOut({ ok: false, error: String(err) });
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <!-- Password-Protected Export Modal (AES-256-GCM for Public GitHub Pages) -->
+  <div id="lock-export-modal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="lock-export-title">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 id="lock-export-title" class="text-base font-bold text-slate-900">Export Password-Protected index.html</h3>
+          <p class="text-xs text-slate-600 mt-1">
+            Encrypts the entire tracker with AES-256-GCM right in your browser. Safe to host on a <strong>public GitHub Pages</strong> repo—anyone who opens the link or views the source only sees a login screen and encrypted data.
+          </p>
+        </div>
+        <button id="btn-lock-close" type="button" class="text-slate-400 hover:text-slate-700 text-lg leading-none px-1">&times;</button>
+      </div>
+      <div class="mt-4 space-y-3">
+        <div>
+          <label for="input-lock-pw" class="block text-xs font-medium text-slate-700 mb-1">Choose a password for this tracker</label>
+          <input id="input-lock-pw" type="password" placeholder="Enter password (min 4 characters)" autocomplete="new-password" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div>
+          <label for="input-lock-pw2" class="block text-xs font-medium text-slate-700 mb-1">Confirm password</label>
+          <input id="input-lock-pw2" type="password" placeholder="Re-enter password" autocomplete="new-password" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <p id="lock-export-msg" class="text-xs hidden"></p>
+      </div>
+      <div class="flex items-center justify-end gap-2 mt-5">
+        <button id="btn-lock-cancel" type="button" class="px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">Cancel</button>
+        <button id="btn-lock-download" type="button" class="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800">Download Locked index.html</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="bg-white rounded-xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+      <h3 id="reset-title" class="text-base font-bold text-slate-900">Reset all saved progress?</h3>
+      <p class="text-sm text-slate-600 mt-1.5">This clears all checked study sessions, confidence ratings, notes, and company statuses stored in this browser.</p>
+      <div class="flex justify-end gap-2 mt-5">
+        <button id="btn-reset-cancel" type="button" class="px-3.5 py-2 text-sm font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100">Cancel</button>
+        <button id="btn-reset-confirm" type="button" class="px-3.5 py-2 text-sm font-medium rounded-lg bg-red-600 text-white hover:bg-red-700">Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+    Copied to clipboard
+  </div>
+
+  </div><!-- /#app-shell -->
+
+<script>
+(function() {
+  // Change this password before uploading to GitHub Pages
+  const APP_PASSWORD = 'prep2027';
+  const AUTH_STORAGE_KEY = 'swe_prep_hub_auth_v1';
+  const STORAGE_KEY = 'swe_prep_hub_2027_v2';
+  const API_KEY_STORAGE = 'swe_prep_hub_gemini_key';
+  const SYNC_CFG_STORAGE = 'swe_prep_hub_sheet_sync';
+
+  const WEEK_THEMES = {
+    1: 'Week 1 · Interview Rules, Mutual of Omaha Check & Hash Maps',
+    2: 'Week 2 · Own Architecture, Caching, Java OOP & First 25 Applications',
+    3: 'Week 3 · Concurrency, Thread-Safe Java, Binary Search & Mock #1',
+    4: 'Week 4 · Kafka Home Turf, Pub-Sub LLD, Trees & Q1 Req Wave',
+    5: 'Week 5 · Scheduling, Amazon LLD, Graphs & Backup Triggers',
+    6: 'Week 6 · Stress-Test Mocks, Core 1D DP & H-1B Registration Lock-In'
+  };
+
+  // Curated sessions with tailored interviewer probing questions, follow-ups, and model key points
+  const SESSIONS = [
+    // ==================== WEEK 1 ====================
+    {
+      id: 'w1-jobs-1', week: 1, track: 'JOBS', duration: '60m',
+      title: 'Job Search 1 (Dec 1–7): Mutual of Omaha Check & Resume Metrics',
+      desc: 'Ask Mutual of Omaha HR/manager if they sponsor existing L-2S employees for March 2027. Rewrite resume bullets around Java, Spring Boot, and Kafka scale/reliability.',
+      links: [{ label: 'Mutual of Omaha H-1B Data', url: 'https://h1bdata.info/index.php?year=2025&em=mutual+of+omaha+insurance+company' }],
+      qa: [
+        {
+          q: 'How should she answer "Why are you looking to leave Mutual of Omaha?" without sounding negative?',
+          fu: 'Follow-up: What if the interviewer asks if she led architecture design there?',
+          a: 'Frame positively: "I\'ve owned production Spring Boot and Kafka services and want to move into a product-engineering culture where engineers own end-to-end architecture and design decisions." For design ownership, highlight component-level trade-offs, schema/partitioning improvements, and production incident fixes she drove.'
+        }
+      ]
+    },
+    {
+      id: 'w1-hld-1', week: 1, track: 'HLD', duration: '60m',
+      title: 'HLD 1 (Start Here): Interview Framework & Sticky-Note Checklist',
+      desc: 'Read the Introduction and Delivery Framework. Copy the 5-step pacing flow onto one sticky note.',
+      links: [
+        { label: 'Hello Interview: Intro', url: 'https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction' },
+        { label: 'Delivery Framework', url: 'https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery' }
+      ],
+      qa: [
+        {
+          q: 'In the first 5 minutes of an ambiguous prompt, what 4 things must you clarify before drawing a single box?',
+          fu: 'Follow-up: How do you decide what goes "below the line" (out of scope)?',
+          a: 'Clarify: (1) 3 core functional features, (2) scale (DAU / read vs. write QPS), (3) latency SLA, and (4) consistency vs. availability priority. Put auth, analytics dashboards, and billing out of scope unless the prompt centers on them.'
+        }
+      ]
+    },
+    {
+      id: 'w1-hld-2', week: 1, track: 'HLD', duration: '90m',
+      title: 'HLD 2: Core Concepts, Networking & Numbers to Know',
+      desc: 'Cover latency/throughput intuition, HTTP/REST/WebSockets, replication, and back-of-the-envelope numbers.',
+      links: [
+        { label: 'Core Concepts', url: 'https://www.hellointerview.com/learn/system-design/in-a-hurry/core-concepts' },
+        { label: 'Networking Essentials', url: 'https://www.hellointerview.com/learn/system-design/core-concepts/networking-essentials' },
+        { label: 'Numbers to Know', url: 'https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know' }
+      ],
+      qa: [
+        {
+          q: 'When would you choose Long Polling vs. Server-Sent Events (SSE) vs. WebSockets?',
+          fu: 'Follow-up: Roughly how many QPS can a single modern Postgres node vs. a Redis node handle?',
+          a: 'Use SSE for one-way server-to-client streams (live status updates), WebSockets for bidirectional low-latency chat/collab, and HTTP polling when updates are infrequent. Rough scale: single SQL DB handles ~1K–10K QPS (workload-dependent); Redis handles ~100K+ ops/sec in memory.'
+        }
+      ]
+    },
+    {
+      id: 'w1-hld-3', week: 1, track: 'HLD', duration: '90m',
+      title: 'HLD 3: Key Technologies & Common Patterns',
+      desc: 'Focus on Redis, Apache Kafka, SQL vs. NoSQL, Scaling Reads, and Dealing with Contention.',
+      links: [
+        { label: 'Key Technologies', url: 'https://www.hellointerview.com/learn/system-design/in-a-hurry/key-technologies' },
+        { label: 'Common Patterns', url: 'https://www.hellointerview.com/learn/system-design/in-a-hurry/patterns' }
+      ],
+      qa: [
+        {
+          q: 'When should you pick Apache Kafka over Amazon SQS?',
+          fu: 'Follow-up: What happens if you have 10 consumer instances in one consumer group reading a topic with 4 partitions?',
+          a: 'Pick Kafka when you need ordered per-key partitions, multiple independent consumer groups reading the same stream, or event replay. With 10 consumers and 4 partitions, 6 consumers sit completely idle—max parallelism per group equals partition count.'
+        }
+      ]
+    },
+    {
+      id: 'w1-lld-1', week: 1, track: 'LLD', duration: '45m',
+      title: 'LLD 1: Learn the 4-Step Java LLD Method',
+      desc: 'Clarify 3–4 use cases, define classes/enums/interfaces, apply 1–2 patterns, code thread-safe methods.',
+      links: [{ label: 'Hello Interview: LLD Intro', url: 'https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction' }],
+      qa: [
+        {
+          q: 'How is an LLD interview graded differently from an HLD or LeetCode round?',
+          fu: 'Follow-up: What makes an interviewer immediately mark an LLD solution as "not extensible"?',
+          a: 'LLD grades code maintainability: clean class boundaries, SOLID principles (especially Open/Closed), interfaces over concrete implementations, and thread safety. Giant if/else or switch chains on types/states signal poor extensibility.'
+        }
+      ]
+    },
+    {
+      id: 'w1-lld-2', week: 1, track: 'LLD', duration: '60m',
+      title: 'LLD 2: The Only 6 Java Design Patterns You Need',
+      desc: 'Read Strategy, State, Factory Method, Observer, Decorator, and Singleton in Java (skip the other 17).',
+      links: [
+        { label: 'Java Patterns Hub', url: 'https://refactoring.guru/design-patterns/java' },
+        { label: 'Factory Method', url: 'https://refactoring.guru/design-patterns/factory-method/java/example' },
+        { label: 'Observer', url: 'https://refactoring.guru/design-patterns/observer/java/example' },
+        { label: 'Behavioral (Strategy/State)', url: 'https://refactoring.guru/design-patterns/behavioral-patterns' }
+      ],
+      qa: [
+        {
+          q: 'What is the practical difference between the Strategy pattern and the State pattern in Java?',
+          fu: 'Follow-up: Why do many senior Java engineers consider Singleton an anti-pattern?',
+          a: 'Strategy swaps interchangeable algorithms injected by the caller (e.g., PricingStrategy); State encapsulates lifecycle transitions where states transition to each other (e.g., Idle -> Ready -> Dispense). Singleton hides global state and hurts unit testing (Spring DI scopes are preferred).'
+        }
+      ]
+    },
+    {
+      id: 'w1-dsa-1', week: 1, track: 'DSA', duration: '90m',
+      title: 'Coding 1: Hash Maps (4 Problems)',
+      desc: 'Solve in Java: Two Sum, Valid Anagram, Group Anagrams, Top K Frequent Elements.',
+      links: [
+        { label: 'Two Sum', url: 'https://leetcode.com/problems/two-sum/' },
+        { label: 'Group Anagrams', url: 'https://leetcode.com/problems/group-anagrams/' },
+        { label: 'LeetCode Problemset', url: 'https://leetcode.com/problemset/' }
+      ],
+      qa: [
+        {
+          q: 'In Group Anagrams, how do you avoid O(K log K) sorting per string?',
+          fu: 'Follow-up: For Top K Frequent Elements, how do you beat O(N log N) sorting?',
+          a: 'Use a 26-letter frequency array encoded as a canonical key for O(K) per string. For Top K Frequent, use a min-heap of size K for O(N log K) or Bucket Sort by frequency for O(N).'
+        }
+      ]
+    },
+    {
+      id: 'w1-dsa-2', week: 1, track: 'DSA', duration: '90m',
+      title: 'Coding 2: Prefix & Two Pointers (4 Problems)',
+      desc: 'Solve in Java: Product of Array Except Self, Valid Palindrome, Two Sum II, Container With Most Water.',
+      links: [
+        { label: 'Two Sum II', url: 'https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/' },
+        { label: 'LeetCode Problemset', url: 'https://leetcode.com/problemset/' }
+      ],
+      qa: [
+        {
+          q: 'In Container With Most Water, why is it mathematically safe to move only the shorter pointer inward?',
+          fu: 'Follow-up: How do you do Product of Array Except Self in O(1) extra space?',
+          a: 'Area is limited by the shorter wall; moving the taller wall can only shrink width without increasing height. For Product Except Self, compute prefix products in the output array first, then multiply by a running suffix variable in a reverse pass.'
+        }
+      ]
+    },
+    {
+      id: 'w1-core-1', week: 1, track: 'CORE', duration: '60m',
+      title: 'Stack & Behavioral 1: Spring Boot Internals & Transaction Traps',
+      desc: 'Review Spring DI bean scopes, @Transactional proxy pitfalls (self-invocation, checked exceptions), and JPA N+1 query fixes.',
+      links: [],
+      qa: [
+        {
+          q: 'Why does @Transactional silently fail when methodA() calls @Transactional methodB() inside the same Spring bean?',
+          fu: 'Follow-up: How do you detect and fix an N+1 query issue in Spring Data JPA?',
+          a: 'Spring uses AOP proxies; internal `this.methodB()` bypasses the proxy so no transaction starts. Fix by extracting to another bean or injecting self. Fix N+1 with `JOIN FETCH`, `@EntityGraph`, or batch fetching.'
+        }
+      ]
+    },
+
+    // ==================== WEEK 2 ====================
+    {
+      id: 'w2-jobs-2', week: 2, track: 'JOBS', duration: '90m',
+      title: 'Job Search 2 (Dec 8–14): First 25 Tier 1 Applications + Referrals',
+      desc: 'Apply to 20–25 Java/Spring/Kafka SWE II & Senior roles across Tier 1A/1B (GEICO, Visa, T-Mobile, Walmart, Chewy, eBay, SAP Concur, Smartsheet) with LinkedIn referrals.',
+      links: [{ label: 'Bellevue FY26 H-1B Data', url: 'https://h1bgrader.com/cities/bellevue-washington-x30q48xrkq' }],
+      qa: [
+        {
+          q: 'Should she skip a job posting at T-Mobile or Walmart if it does not mention H-1B sponsorship?',
+          fu: 'Follow-up: When is the exact right moment to confirm March 2027 H-1B registration?',
+          a: 'No—almost no U.S. tech posting advertises sponsorship. Apply to any verified FY26 sponsor unless the posting explicitly says "no sponsorship," and confirm March 2027 H-1B registration on Recruiter Call #1.'
+        }
+      ]
+    },
+    {
+      id: 'w2-hld-4', week: 2, track: 'HLD', duration: '75m',
+      title: 'HLD 4: Reverse-Engineer Her Mutual of Omaha Architecture',
+      desc: 'Draw her biggest Spring Boot + Kafka system from memory. Practice a 10-min walkthrough: partition keys, consumer failures, and 2 redesign improvements.',
+      links: [],
+      qa: [
+        {
+          q: 'Walk me through the architecture of the most complex service you worked on—and tell me one thing you would redesign if starting from scratch.',
+          fu: 'Follow-up: How did you handle a poison-pill message that crashed the Kafka consumer?',
+          a: 'Use 4 beats: business goal & traffic scale -> core components (API, DB, Kafka topics/keys) -> real production pain point -> concrete redesign (e.g., transactional outbox, bounded retries + DLQ with replay).'
+        }
+      ]
+    },
+    {
+      id: 'w2-hld-5', week: 2, track: 'HLD', duration: '90m',
+      title: 'HLD 5: Problem #1 — URL Shortener (Bitly)',
+      desc: 'Draw solo for 25 min, then review hashing/ID generation, read-heavy Redis caching, and DB scaling.',
+      links: [{ label: 'Hello Interview: Bitly', url: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly' }],
+      qa: [
+        {
+          q: 'Why is a 302 redirect often preferred over 301 for Bitly, and how do you guarantee unique short codes without DB bottlenecks?',
+          fu: 'Follow-up: What happens if a viral link expires from Redis all at once (cache stampede)?',
+          a: '302 hits your servers every time so you can track click analytics (301 is cached by browsers). Generate unique IDs via distributed counter/range allocator + Base62. Prevent stampede with request coalescing/locking or probabilistic early refresh.'
+        }
+      ]
+    },
+    {
+      id: 'w2-hld-6', week: 2, track: 'HLD', duration: '90m',
+      title: 'HLD 6: Problem #2 — Distributed Rate Limiter',
+      desc: 'Draw solo for 25 min, then study API Gateway placement, token bucket vs. sliding window in Redis, and 1M RPS scaling.',
+      links: [{ label: 'Hello Interview: Rate Limiter', url: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter' }],
+      qa: [
+        {
+          q: 'Why does a fixed-window counter fail at window boundaries, and how do you make Redis rate-limit updates atomic?',
+          fu: 'Follow-up: Should your rate limiter fail-open or fail-closed if Redis goes down?',
+          a: 'Fixed windows allow 2x bursts right across the minute boundary; sliding window log/counter or token bucket smooths bursts. Use a Redis Lua script so read-check-increment runs atomically. Most consumer APIs fail-open to avoid total outages.'
+        }
+      ]
+    },
+    {
+      id: 'w2-lld-3', week: 2, track: 'LLD', duration: '60m',
+      title: 'LLD 3: Code Parking Lot in Java (OOP + Locking)',
+      desc: 'Code ParkingLot, Floor, Spot, Vehicle hierarchy for 30 min, then compare concurrency/locking approach.',
+      links: [{ label: 'Awesome LLD: Parking Lot', url: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/parking-lot.md' }],
+      qa: [
+        {
+          q: 'If two cars enter different gates at the exact same millisecond, why is synchronizing only findSpot() still buggy?',
+          fu: 'Follow-up: How do you avoid locking the entire parking lot on every entry?',
+          a: 'Two threads could get the same spot reference before either marks it occupied—you must lock the check-and-assign atomically. Use finer-grained ReentrantLock per floor or per spot instead of a global synchronized lock.'
+        }
+      ]
+    },
+    {
+      id: 'w2-lld-4', week: 2, track: 'LLD', duration: '60m',
+      title: 'LLD 4: Code Vending Machine in Java (State Pattern)',
+      desc: 'Code IdleState, ReadyState, DispenseState + ConcurrentHashMap inventory before checking reference.',
+      links: [{ label: 'Awesome LLD: Vending Machine', url: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/vending-machine.md' }],
+      qa: [
+        {
+          q: 'How does the State pattern keep VendingMachine clean when adding a new MaintenanceState or OutOfStockState?',
+          fu: 'Follow-up: Where should invalid actions (like pressing dispense before paying) be handled?',
+          a: 'Each state class owns only its valid transitions and behavior, eliminating nested if/else checks on an enum. Invalid actions throw a clear domain exception or return an error message inside that state class.'
+        }
+      ]
+    },
+    {
+      id: 'w2-dsa-3', week: 2, track: 'DSA', duration: '90m',
+      title: 'Coding 3: Sliding Window (4 Problems)',
+      desc: 'Solve: Best Time to Buy & Sell Stock, Longest Substring Without Repeating Characters, Longest Repeating Character Replacement, Permutation in String.',
+      links: [
+        { label: 'Longest Substring', url: 'https://leetcode.com/problems/longest-substring-without-repeating-characters/' },
+        { label: 'LeetCode Problemset', url: 'https://leetcode.com/problemset/' }
+      ],
+      qa: [
+        {
+          q: 'What is the invariant that tells you when to shrink the left pointer in a sliding window?',
+          fu: 'Follow-up: Why is Sliding Window O(N) even though there is a while loop inside a for loop?',
+          a: 'Shrink `left` whenever the window violates the problem constraint (e.g., duplicate char or > K replacements). Each pointer moves forward at most N times, so total operations are <= 2N = O(N).'
+        }
+      ]
+    },
+    {
+      id: 'w2-dsa-4', week: 2, track: 'DSA', duration: '90m',
+      title: 'Coding 4: Stacks & Monotonic Stack (4 Problems)',
+      desc: 'Solve using ArrayDeque in Java: Valid Parentheses, Min Stack, Evaluate Reverse Polish Notation, Daily Temperatures.',
+      links: [{ label: 'LeetCode Problemset', url: 'https://leetcode.com/problemset/' }],
+      qa: [
+        {
+          q: 'Why should you use ArrayDeque instead of java.util.Stack in Java interviews?',
+          fu: 'Follow-up: How does a monotonic decreasing stack solve Daily Temperatures in O(N)?',
+          a: '`Stack` is a legacy synchronized Vector subclass with unnecessary lock overhead; `ArrayDeque` is faster and standard. Store indices of unresolved days in decreasing temp order; pop whenever a warmer day arrives.'
+        }
+      ]
+    },
+    {
+      id: 'w2-core-2', week: 2, track: 'CORE', duration: '60m',
+      title: 'Stack & Behavioral 2: Apache Kafka Production Deep Dive',
+      desc: 'Review partition keys, consumer group rebalancing, manual vs. auto offset commits, at-least-once + idempotency, and DLQ replay.',
+      links: [],
+      qa: [
+        {
+          q: 'What is the dual-write problem between Postgres and Kafka, and how does the Transactional Outbox pattern solve it?',
+          fu: 'Follow-up: What happens if `enable.auto.commit=true` and your consumer crashes mid-processing?',
+          a: 'Writing to DB and publishing to Kafka are not atomic—one can succeed while the other fails. Write the event to an `outbox` table inside the same DB transaction, then relay to Kafka via CDC (Debezium) or poller. Auto-commit risks silent data loss if offsets commit before processing finishes.'
+        }
+      ]
+    },
+
+    // ==================== WEEK 3 ====================
+    {
+      id: 'w3-jobs-3', week: 3, track: 'JOBS', duration: '60m',
+      title: 'Job Search 3 (Dec 15–21): Steady Applications + Referral Follow-Ups',
+      desc: 'Keep sending 15–20 targeted applications across Tier 1A/1B during the quieter holiday weeks and follow up on pending LinkedIn referrals.',
+      links: [],
+      qa: [
+        {
+          q: 'Why is applying in mid-to-late December still valuable even when interviewers are on PTO?',
+          fu: 'Follow-up: How do you keep track of wage-weighted lottery odds when comparing roles?',
+          a: 'Early applicants sit at the top of recruiter queues on Jan 2 when Q1 hiring resumes. Compare posted Bellevue/Seattle salary bands against higher OEWS wage tiers (Level III/IV = 3x–4x lottery weight).'
+        }
+      ]
+    },
+    {
+      id: 'w3-hld-7', week: 3, track: 'HLD', duration: '90m',
+      title: 'HLD 7: Problem #3 — Ticket Booking (Ticketmaster)',
+      desc: 'Focus on temporary seat holds, DB transactions, avoiding double-booking, and idempotent payment webhooks.',
+      links: [{ label: 'Hello Interview: Ticketmaster', url: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster' }],
+      qa: [
+        {
+          q: 'How do you prevent two users from buying the same seat while still letting unpaid 10-minute holds expire automatically?',
+          fu: 'Follow-up: What if Stripe sends the payment-succeeded webhook twice?',
+          a: 'Use a Redis distributed lock with TTL (or DB row lock + `reserved_until` timestamp checked in a transaction). Make the webhook handler idempotent using `bookingId` as an idempotency key and checking current status before updating.'
+        }
+      ]
+    },
+    {
+      id: 'w3-hld-8', week: 3, track: 'HLD', duration: '90m',
+      title: 'HLD 8: Sharding + Problem #4 — Flash Sale Inventory',
+      desc: 'Review Sharding Quick Reference, then study extreme contention, fair queues, and reservation TTL expiry. (Note: Flash Sale has deeper sections behind Hello Interview Premium.)',
+      links: [
+        { label: 'Sharding Quick Ref', url: 'https://www.hellointerview.com/learn/system-design/core-concepts/sharding/quick-reference' },
+        { label: 'Hello Interview: Flash Sale (partial paywall)', url: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/flash-sale' }
+      ],
+      qa: [
+        {
+          q: 'When 10 million users click "Buy" on 10,000 shoes at noon, why does hitting Postgres directly crash the system?',
+          fu: 'Follow-up: How do you protect inventory accuracy without letting a single row lock serialize 10M requests?',
+          a: 'Row-level lock contention on 1 inventory row collapses DB connections. Gate traffic with a virtual waiting room/queue + Redis atomic `DECR` (or sharded inventory buckets) before creating checkout reservations.'
+        }
+      ]
+    },
+    {
+      id: 'w3-hld-9', week: 3, track: 'HLD', duration: '65m',
+      title: 'HLD 9 (Mock #1): 45-Min Timed Mock — Distributed Rate Limiter',
+      desc: 'Run with your spouse on a strict 45-min timer. Grade on the 5-point rubric in the Scripts & Checklists tab.',
+      links: [],
+      qa: [
+        {
+          q: 'Post-mock debrief: Did she finish a working end-to-end architecture by minute 25 without needing hints?',
+          fu: 'Follow-up: Which deep-dive question caused the longest pause?',
+          a: 'Mark this session "Shaky" or "Needs Review" if she ran past minute 25 before deep dives, and write the exact gap in the notes box below.'
+        }
+      ]
+    },
+    {
+      id: 'w3-lld-5', week: 3, track: 'LLD', duration: '60m',
+      title: 'LLD 5: Code Logging Framework in Java',
+      desc: 'Implement LogLevel enum, LogAppender interface (Console/File/DB), and thread-safe Logger.',
+      links: [{ label: 'Awesome LLD: Logging Framework', url: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/logging-framework.md' }],
+      qa: [
+        {
+          q: 'How would you make logging non-blocking so slow File/DB writes don\'t stall application request threads?',
+          fu: 'Follow-up: How do you support multiple appenders with different log levels cleanly?',
+          a: 'Use an async BlockingQueue + background worker thread (producer-consumer pattern). Hold a list of `LogAppender` strategies, each configured with its own minimum `LogLevel` threshold.'
+        }
+      ]
+    },
+    {
+      id: 'w3-lld-6', week: 3, track: 'LLD', duration: '60m',
+      title: 'LLD 6: Code Thread-Safe LRU Cache in Java',
+      desc: 'Build O(1) HashMap + Doubly Linked List with thread-safe get/put (doubles as Coding prep).',
+      links: [{ label: 'Awesome LLD: LRU Cache', url: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/lru-cache.md' }],
+      qa: [
+        {
+          q: 'Why isn\'t a ReadWriteLock alone enough to let multiple threads call get() concurrently in an LRU Cache?',
+          fu: 'Follow-up: Why do dummy head and tail sentinel nodes simplify the linked list?',
+          a: '`get()` mutates the doubly linked list by moving the accessed node to the head—so it is actually a write operation on list pointers! Sentinel nodes eliminate null-pointer edge cases on empty/1-element caches.'
+        }
+      ]
+    },
+    {
+      id: 'w3-dsa-5', week: 3, track: 'DSA', duration: '90m',
+      title: 'Coding 5: Binary Search (4 Problems)',
+      desc: 'Solve: Binary Search, Search a 2D Matrix, Koko Eating Bananas, Search in Rotated Sorted Array.',
+      links: [{ label: 'LeetCode Problemset', url: 'https://leetcode.com/problemset/' }],
+      qa: [
+        {
+          q: 'What is the pattern that turns "Koko Eating Bananas" into Binary Search even though there is no sorted target array?',
+          fu: 'Follow-up: How do you avoid integer overflow when computing `mid` in Java?',
+          a: 'Binary search on the *answer space* `[1, maxPile]` whenever a feasibility helper `canFinish(speed)` is monotonic (false...false, true...true). Compute `mid = left + (right - left) / 2`.'
+        }
+      ]
+    },
+    {
+      id: 'w3-dsa-6', week: 3, track: 'DSA', duration: '90m',
+      title: 'Coding 6: Linked Lists & LRU Cache (4 Problems)',
+      desc: 'Solve: Reverse Linked List, Merge Two Sorted Lists, Linked List Cycle, LRU Cache.',
+      links: [
+        { label: 'LRU Cache (LeetCode)', url: 'https://leetcode.com/problems/lru-cache/' },
+        { label: 'LeetCode Problemset', url: 'https://leetcode.com/problemset/' }
+      ],
+      qa: [
+        {
+          q: 'In Linked List Cycle, why does Floyd\'s fast/slow pointer algorithm guarantee they meet in O(N) time and O(1) space?',
+          fu: 'Follow-up: How do you handle `head == null` or 1-node lists cleanly?',
+          a: 'Once both pointers enter the cycle, the fast pointer closes the distance by 1 node every step, so it must land on the slow pointer within one loop. Always guard `while (fast != null && fast.next != null)`.'
+        }
+      ]
+    },
+    {
+      id: 'w3-core-3', week: 3, track: 'CORE', duration: '60m',
+      title: 'Stack & Behavioral 3: SQL Indexing, Isolation & Deadlocks',
+      desc: 'Review B-Tree composite indexes (leftmost prefix rule), Read Committed vs. Repeatable Read, optimistic vs. pessimistic locking.',
+      links: [],
+      qa: [
+        {
+          q: 'If you have a composite index on `(customer_id, created_at)`, which queries can use it and which cannot?',
+          fu: 'Follow-up: When should you choose optimistic locking (`@Version`) over pessimistic locking (`SELECT FOR UPDATE`)?',
+          a: 'Queries filtering on `customer_id` alone or `(customer_id, created_at)` use the index; filtering *only* on `created_at` cannot (leftmost prefix rule). Use optimistic locking for low-contention updates, pessimistic locking when contention is high and retries are expensive.'
+        }
+      ]
+    },
+
+    {
+      id: 'w3-ai-1', week: 3, track: 'AI', duration: '60m',
+      title: 'AI Fluency 1: AI-Assisted Coding & PR-Review Drill',
+      desc: 'Practice solving a codebase feature/bug with an AI assistant (Copilot/Cursor) like a senior engineer directing a fast junior: scope small prompts, audit every generated line for edge cases and security flaws, write unit tests, and narrate verification out loud.',
+      links: [
+        { label: 'Placed: AI-Enabled Coding Guide', url: 'https://placed.dev/guides/ai-enabled-coding-interview' },
+        { label: 'IGotAnOffer: AI-Assisted Coding', url: 'https://igotanoffer.com/en/advice/ai-assisted-coding-interview' }
+      ],
+      qa: [
+        {
+          q: 'An interviewer lets you use an AI coding assistant in a 45-minute live coding round. How do you prompt it without raising red flags?',
+          fu: 'Follow-up: What immediate red flags cause interviewers to fail candidates in AI-enabled coding rounds?',
+          a: 'Explain your plan first, then break the task into small, well-defined subtasks (data model, edge-case validation, unit tests) instead of one-shotting a giant prompt. Red flags are letting the AI drive, blindly accepting output without reading or testing it, or being unable to explain how a generated line works.'
+        },
+        {
+          q: 'The AI generates a working Spring Boot endpoint in 10 seconds. What exact checklist do you run before saying "looks good"?',
+          fu: 'Follow-up: Roughly how often does raw AI-generated code contain security issues if accepted as-is, and what bugs slip through most often?',
+          a: 'Audit input validation, auth/authorization checks, SQL/injection safety, null and concurrency edge cases, and error handling—then run targeted unit tests (research from interviewing.io found roughly 40% of AI-generated code had security vulnerabilities if accepted unreviewed).'
+        },
+        {
+          q: 'In a PR-review or debugging round, you are handed an AI-drafted pull request that passes happy-path tests. What do you inspect first?',
+          fu: 'Follow-up: How do you decide when to fix an AI snippet by hand vs. re-prompting?',
+          a: 'Check boundary conditions, hidden N+1 queries, thread-safety/shared state, idempotency, and silent exception swallowing. If a fix is a 2–5 line surgical edit, fix it directly rather than burning interview minutes fighting prompt drift.'
+        }
+      ]
+    },
+
+    // ==================== WEEK 4 ====================
+    {
+      id: 'w4-jobs-4', week: 4, track: 'JOBS', duration: '90m',
+      title: 'Job Search 4 (Jan 2–8): Q1 Headcount Wave + Tier 2 Backup Trigger',
+      desc: 'Hit freshly opened January Q1 reqs at T-Mobile, Walmart, Chewy, eBay, GEICO, Visa, and SAP Concur. Start 8–10 Tier 2 consulting/IT applications so backup loops run in parallel.',
+      links: [],
+      qa: [
+        {
+          q: 'Why trigger Tier 2 consulting/IT loops in early January instead of waiting until February?',
+          fu: 'Follow-up: What is the single most important question to ask a consulting firm before accepting?',
+          a: 'Even fast-loop interviews + offer paperwork take 3–4 weeks, and employers close March H-1B registration lists in mid-to-late February. Confirm in writing they will register her in March 2027 (FY 2028) regardless of project placement timing.'
+        }
+      ]
+    },
+    {
+      id: 'w4-hld-10', week: 4, track: 'HLD', duration: '90m',
+      title: 'HLD 10: Problem #5 — Notification System (Kafka Home Turf)',
+      desc: 'Study burst surges (5,000/sec), Kafka topic separation by priority, retries, DLQs, and provider failover. (Note: deeper sections are behind Hello Interview Premium.)',
+      links: [{ label: 'Hello Interview: Notification (partial paywall)', url: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/notification-system' }],
+      qa: [
+        {
+          q: 'How do you ensure a 1M-user marketing blast never delays urgent OTP / password-reset SMS messages?',
+          fu: 'Follow-up: How do you prevent sending duplicate notifications if a worker crashes right after calling Twilio?',
+          a: 'Isolate traffic into separate Kafka topics and dedicated consumer groups by priority (`otp-high`, `marketing-bulk`). Store a `notification_id` deduplication record with TTL in Redis/DB and pass idempotency keys to downstream providers where supported.'
+        }
+      ]
+    },
+    {
+      id: 'w4-hld-11', week: 4, track: 'HLD', duration: '90m',
+      title: 'HLD 11: Problem #6 — Price Tracking (CamelCamelCamel)',
+      desc: 'Amazon-scale 500M product catalog, <500ms price history queries, and event-driven drop alerts.',
+      links: [{ label: 'Hello Interview: CamelCamelCamel', url: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/camelcamelcamel' }],
+      qa: [
+        {
+          q: 'With 500M products, how do you avoid scraping every single product at the same frequency?',
+          fu: 'Follow-up: How do you efficiently match a price drop against thousands of user alert thresholds?',
+          a: 'Tier crawl frequency by product popularity/active watchers. Publish price-change events to Kafka and query a sorted/indexed alerts table (`product_id`, `target_price >= new_price`) so only matching subscribers are fanned out.'
+        }
+      ]
+    },
+    {
+      id: 'w4-hld-12', week: 4, track: 'HLD', duration: '65m',
+      title: 'HLD 12 (Mock #2): 45-Min Timed Mock — Ticketmaster',
+      desc: 'Interrupt twice: "What if 2 users click buy on the same seat?" and "What if the payment webhook fires twice?"',
+      links: [],
+      qa: [
+        {
+          q: 'Post-mock debrief: Did she proactively mention idempotency keys and seat-hold expiration before being interrupted?',
+          fu: 'Follow-up: Did she clearly distinguish SQL (bookings/seats) from Redis (temporary locks/caching)?',
+          a: 'Check whether she defended *why* bookings belong in an ACID SQL database and clearly traced both the happy path and the timeout/expiry path.'
+        }
+      ]
+    },
+    {
+      id: 'w4-lld-7', week: 4, track: 'LLD', duration: '60m',
+      title: 'LLD 7: Code In-Memory Pub-Sub System in Java',
+      desc: 'Design Topic, Publisher, Subscriber, and concurrent message dispatch (directly parallels Kafka).',
+      links: [{ label: 'Awesome LLD: Pub-Sub System', url: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/pub-sub-system.md' }],
+      qa: [
+        {
+          q: 'Why should Topic use `CopyOnWriteArraySet` (or `ConcurrentHashMap.newKeySet()`) for subscribers and an `ExecutorService` for dispatch?',
+          fu: 'Follow-up: What happens if one slow subscriber blocks the publisher thread?',
+          a: 'Thread-safe subscriber sets prevent `ConcurrentModificationException` during concurrent subscribe/publish. Dispatching via a thread pool isolates slow subscribers so they never stall publishers or other subscribers.'
+        }
+      ]
+    },
+    {
+      id: 'w4-lld-8', week: 4, track: 'LLD', duration: '60m',
+      title: 'LLD 8: Code Pluggable Rate Limiter in Java (Strategy)',
+      desc: 'Write RateLimiter interface with TokenBucket and SlidingWindow implementations using ConcurrentHashMap + ReentrantLock.',
+      links: [{ label: 'Refactoring.Guru: Behavioral', url: 'https://refactoring.guru/design-patterns/behavioral-patterns' }],
+      qa: [
+        {
+          q: 'How do you make a per-user TokenBucket thread-safe without locking all users globally?',
+          fu: 'Follow-up: How do you prevent memory leaks when millions of one-time user IDs hit the map?',
+          a: 'Use `ConcurrentHashMap<String, Bucket>` with `computeIfAbsent` and synchronize/lock on the individual user\'s `Bucket` object. Evict inactive keys via TTL or an LRU/Caffeine cache.'
+        }
+      ]
+    },
+    {
+      id: 'w4-dsa-7', week: 4, track: 'DSA', duration: '90m',
+      title: 'Coding 7: Binary Tree DFS (4 Problems)',
+      desc: 'Solve: Invert Binary Tree, Maximum Depth of Binary Tree, Diameter of Binary Tree, Same Tree.',
+      links: [{ label: 'LeetCode Problemset', url: 'https://leetcode.com/problemset/' }],
+      qa: [
+        {
+          q: 'In Diameter of Binary Tree, why do you return height from the recursion while updating a separate maxDiameter variable?',
+          fu: 'Follow-up: What is the worst-case space complexity of recursive tree DFS?',
+          a: 'The longest path may pass *through* a node (`leftHeight + rightHeight`), whereas its parent can only extend one branch (`1 + max(left, right)`). Space is O(H) call stack—O(log N) balanced, O(N) skewed.'
+        }
+      ]
+    },
+    {
+      id: 'w4-dsa-8', week: 4, track: 'DSA', duration: '90m',
+      title: 'Coding 8: Tree BFS & BSTs (4 Problems)',
+      desc: 'Solve: Binary Tree Level Order Traversal, Binary Tree Right Side View, Validate BST, Lowest Common Ancestor of a BST.',
+      links: [{ label: 'LeetCode Problemset', url: 'https://leetcode.com/problemset/' }],
+      qa: [
+        {
+          q: 'Why is checking only `left.val < node.val < right.val` wrong for Validate BST?',
+          fu: 'Follow-up: How do you avoid `Integer.MIN_VALUE` edge-case bugs in Java Validate BST?',
+          a: 'A node deep in the right subtree could still be smaller than an ancestor above it—you must pass `(min, max)` bounds down the recursion. Use `Long` (`Long.MIN_VALUE`, `Long.MAX_VALUE`) or nullable `Integer` bounds.'
+        }
+      ]
+    },
+    {
+      id: 'w4-core-4', week: 4, track: 'CORE', duration: '60m',
+      title: 'Stack & Behavioral 4: Draft 4 Senior-Scope STAR Stories',
+      desc: 'Write 4 crisp 2-minute STAR stories from Mutual of Omaha: (1) production outage/Kafka lag fix, (2) cross-team API migration, (3) performance bottleneck, (4) technical disagreement.',
+      links: [],
+      qa: [
+        {
+          q: 'Tell me about a time you disagreed with an architect or senior engineer on a technical approach.',
+          fu: 'Follow-up: What data did you bring, and what happened afterward?',
+          a: 'Keep it non-defensive: state the concrete trade-off (latency, operational risk, or maintainability), the benchmark/prototype data you gathered, the compromise reached, and the measurable production result.'
+        }
+      ]
+    },
+
+    {
+      id: 'w4-ai-2', week: 4, track: 'AI', duration: '90m',
+      title: 'AI Fluency 2: Enterprise RAG & LLM Backend System Design',
+      desc: 'Design an internal-docs AI assistant using your backend strengths: Kafka document-ingestion pipeline for freshness and deletes, hybrid BM25 + vector retrieval, multi-tenant ACL permission filtering, caching/rate limiting, and hallucination evals.',
+      links: [
+        { label: 'Level Up Coding: AI System Design', url: 'https://levelup.gitconnected.com/ai-system-design-interview-questions-with-examples-1da61fa425e8' },
+        { label: 'PracHub: GenAI/LLM System Design', url: 'https://prachub.com/resources/genai-llm-system-design-interview-guide-2026' }
+      ],
+      qa: [
+        {
+          q: 'Design an enterprise AI assistant that answers employee questions from millions of internal documents. How do you keep answers fresh when docs are edited or deleted?',
+          fu: 'Follow-up: Why is pure vector search usually not enough for enterprise search?',
+          a: 'Use an event-driven ingestion pipeline (e.g., Kafka CDC/webhooks) that re-chunks, re-embeds, and upserts changed docs—and deletes removed doc chunks—rather than nightly batch rebuilds. Combine semantic vector search with exact keyword search (BM25/Elasticsearch) plus reranking so exact IDs, SKUs, and error codes still match.'
+        },
+        {
+          q: 'How do you guarantee a user asking a question never gets an answer synthesized from a restricted HR or finance document they lack permission to view?',
+          fu: 'Follow-up: What is the trade-off between pre-filtering ACLs at retrieval time vs. post-filtering after vector search?',
+          a: 'Enforce document-level ACL metadata inside the retrieval query (pre-filtering by user/group/tenant IDs before top-K selection) so restricted chunks never enter the LLM prompt context. Post-filtering can drop all top-K results and leave empty context, or risk leaking signals.'
+        },
+        {
+          q: 'How do you evaluate quality, reduce hallucinations, and control latency and token cost in production?',
+          fu: 'Follow-up: When should you stick to a single RAG LLM call vs. building a multi-step agent with tool calling?',
+          a: 'Require grounded citations per claim, run an offline golden eval set before releases plus online feedback/hallucination checks, stream tokens via SSE for perceived latency, cache frequent queries, and set per-tenant token rate limits. Default to a single deterministic RAG pipeline; only add bounded tool-calling agents when multi-step actions are strictly needed.'
+        }
+      ]
+    },
+
+    // ==================== WEEK 5 ====================
+    {
+      id: 'w5-jobs-5', week: 5, track: 'JOBS', duration: '60m',
+      title: 'Job Search 5 (Jan 12–18): Peak Interviews + Cap-Exempt UW Safety Net',
+      desc: 'If Tier 1 final rounds aren\'t booked by Jan 15, expand Tier 2 consulting loops and submit 3–5 cap-exempt UW backend SWE/RSE applications.',
+      links: [{ label: 'UW Jobs Portal', url: 'https://www.washington.edu/jobs/' }],
+      qa: [
+        {
+          q: 'Which UW job titles are easiest to get cap-exempt H-1B sponsorship for?',
+          fu: 'Follow-up: How far ahead does UW ISO need H-1B requests submitted?',
+          a: 'Represented Research Scientist/Engineer (RSE 1–4 / Senior) roles are exempt from extra UWHR sponsorship approval; UW-IT/UW Medicine backend roles also sponsor with UWHR approval. Submit 4+ months before start date.'
+        }
+      ]
+    },
+    {
+      id: 'w5-hld-13', week: 5, track: 'HLD', duration: '90m',
+      title: 'HLD 13: Problem #7 — Distributed Job Scheduler (Airflow)',
+      desc: 'Study cron scheduling, worker leases/heartbeats, retries, and at-least-once task execution.',
+      links: [{ label: 'Hello Interview: Job Scheduler', url: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/job-scheduler' }],
+      qa: [
+        {
+          q: 'How does the scheduler detect that a worker node crashed halfway through a job and safely re-run it?',
+          fu: 'Follow-up: What if the original worker didn\'t crash—it just froze (GC pause) and woke up late?',
+          a: 'Use heartbeats + lease expiration timestamps; expired leases return the job to the queue. Prevent duplicate side effects with fencing tokens (monotonically increasing lease IDs) and idempotent task handlers.'
+        }
+      ]
+    },
+    {
+      id: 'w5-hld-14', week: 5, track: 'HLD', duration: '90m',
+      title: 'HLD 14: Problem #8 — Ride-Sharing (Uber)',
+      desc: 'Cover geospatial indexing, real-time matching, driver location updates, and trip state transitions.',
+      links: [{ label: 'Hello Interview: Uber', url: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/uber' }],
+      qa: [
+        {
+          q: 'Why is a standard SQL `BETWEEN lat AND lng` query too slow for matching millions of moving drivers?',
+          fu: 'Follow-up: How do you prevent two riders from being matched to the same driver simultaneously?',
+          a: '2D range scans on separate B-Tree columns don\'t prune efficiently; use Redis Geospatial (Geohash) or QuadTree/H3 cells in memory. Lock the driver ID with a short-TTL distributed lock during the match offer window.'
+        }
+      ]
+    },
+    {
+      id: 'w5-hld-15', week: 5, track: 'HLD', duration: '65m',
+      title: 'HLD 15 (Mock #3): 45-Min Timed Mock — Notification System',
+      desc: 'Push her on Kafka partitioning, consumer lag recovery, priority queues, and SMS/email provider outages.',
+      links: [],
+      qa: [
+        {
+          q: 'Post-mock debrief: Did she explain how to handle third-party provider rate limits and failover (e.g., Twilio down)?',
+          fu: 'Follow-up: How would she monitor and alert on Kafka consumer lag in production?',
+          a: 'Look for circuit breakers + secondary provider fallback, exponential backoff with jitter, DLQ alerting, and Prometheus/Grafana metrics on consumer group lag + delivery p99.'
+        }
+      ]
+    },
+    {
+      id: 'w5-lld-9', week: 5, track: 'LLD', duration: '60m',
+      title: 'LLD 9: Amazon-Favorite Drill (Elevator or Locker System)',
+      desc: 'Pick Elevator System or Locker from the index, code solo for 35 min, then compare interfaces.',
+      links: [
+        { label: 'Awesome LLD Index', url: 'https://github.com/ashishps1/awesome-low-level-design' },
+        { label: 'AlgoMaster LLD', url: 'https://algomaster.io/learn/lld' }
+      ],
+      qa: [
+        {
+          q: 'In an Amazon Locker LLD, what clean abstraction separates package-to-locker matching from locker storage?',
+          fu: 'Follow-up: How do you handle expired pickup codes cleanly?',
+          a: 'Use a `LockerAllocationStrategy` interface (e.g., smallest-fit strategy) injected into `LockerManager`, and store `PickupToken` with `expiresAt` checked on retrieval + background expiration sweep.'
+        }
+      ]
+    },
+    {
+      id: 'w5-lld-10', week: 5, track: 'LLD', duration: '55m',
+      title: 'LLD 10 (Mock #1): 45-Min Timed Java Mock — Parking Lot',
+      desc: 'Require hourly vs. flat-rate PricingStrategy + concurrent multi-gate entry handling.',
+      links: [],
+      qa: [
+        {
+          q: 'Post-mock debrief: Did she use a `PricingStrategy` interface instead of `if (type == HOURLY)`?',
+          fu: 'Follow-up: Could her code cleanly add EV-charging spots without rewriting `ParkingFloor`?',
+          a: 'Verify clean dependency injection of strategies and thread-safe spot allocation without coarse global locks.'
+        }
+      ]
+    },
+    {
+      id: 'w5-dsa-9', week: 5, track: 'DSA', duration: '90m',
+      title: 'Coding 9: Graphs — BFS/DFS & Topo Sort (4 Problems)',
+      desc: 'Solve: Number of Islands, Clone Graph, Rotting Oranges, Course Schedule.',
+      links: [
+        { label: 'Number of Islands', url: 'https://leetcode.com/problems/number-of-islands/' },
+        { label: 'LeetCode Problemset', url: 'https://leetcode.com/problemset/' }
+      ],
+      qa: [
+        {
+          q: 'Why must Rotting Oranges use multi-source BFS instead of DFS?',
+          fu: 'Follow-up: How does Kahn\'s Algorithm (in-degree BFS) detect a cycle in Course Schedule?',
+          a: 'BFS explores level-by-level (minute-by-minute) from all initially rotten oranges simultaneously to find minimum time. In Kahn\'s algorithm, if total processed nodes < `numCourses`, a cycle exists.'
+        }
+      ]
+    },
+    {
+      id: 'w5-dsa-10', week: 5, track: 'DSA', duration: '90m',
+      title: 'Coding 10: Heaps & Intervals (4 Problems)',
+      desc: 'Solve: Kth Largest Element in an Array, Merge K Sorted Lists, Merge Intervals, Insert Interval.',
+      links: [
+        { label: 'Merge Intervals', url: 'https://leetcode.com/problems/merge-intervals/' },
+        { label: 'LeetCode Problemset', url: 'https://leetcode.com/problemset/' }
+      ],
+      qa: [
+        {
+          q: 'In Merge K Sorted Lists, why is a PriorityQueue of size K O(N log K) instead of O(N log N)?',
+          fu: 'Follow-up: What is the first step in almost every interval problem?',
+          a: 'At most K list heads sit in the min-heap at once, so each of the N total node insertions/pops costs O(log K). First step for intervals: sort by start time (`Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]))`).'
+        }
+      ]
+    },
+    {
+      id: 'w5-core-5', week: 5, track: 'CORE', duration: '60m',
+      title: 'Stack & Behavioral 5: Resilience, Retries & Observability',
+      desc: 'Review Resilience4j circuit breakers, timeouts, exponential backoff + jitter, distributed tracing (correlation IDs), and p95/p99 latency.',
+      links: [],
+      qa: [
+        {
+          q: 'Why does adding random jitter to exponential backoff matter when a downstream service recovers from an outage?',
+          fu: 'Follow-up: Why do senior engineers alert on p99 latency instead of average latency?',
+          a: 'Without jitter, thousands of failed clients retry in lockstep ("thundering herd") and knock the recovering service back down. Averages hide tail slowness affecting the busiest or most critical requests.'
+        }
+      ]
+    },
+
+    {
+      id: 'w5-ai-3', week: 5, track: 'AI', duration: '60m',
+      title: 'AI Fluency 3: AI Workflow Behavioral Stories & Guardrails',
+      desc: 'Draft 2–3 crisp behavioral answers showing you have a repeatable, high-trust AI engineering workflow (mapping unfamiliar services, generating unit/integration tests, debugging logs) with strict human verification—not ad-hoc prompting.',
+      links: [
+        { label: 'LeetCode Wizard: 12 AI Workflow Qs', url: 'https://leetcodewizard.io/blog/12-ai-workflow-questions-you-may-get-in-a-swe-interview' },
+        { label: 'r/ExperiencedDevs: AI Era Interviews', url: 'https://www.reddit.com/r/ExperiencedDevs/comments/1rznosm/how_to_interview_in_the_ai_era/' }
+      ],
+      qa: [
+        {
+          q: 'How do you use AI tools in your day-to-day backend engineering workflow without shipping "AI slop"?',
+          fu: 'Follow-up: What concrete artifacts or verification steps are part of your workflow?',
+          a: 'Skip vague claims like "I use AI to code faster." Give a structured system: e.g., using AI to map call paths in an unfamiliar Spring Boot service, draft JUnit/Mockito edge-case tests, or scaffold Kafka DTO/migration boilerplate—always followed by a small diff, local test suite run, and manual review of concurrency, transactions, and error paths.'
+        },
+        {
+          q: 'Tell me about a time an AI tool gave you a plausible-looking but wrong or risky solution. How did you catch it?',
+          fu: 'Follow-up: Where do you intentionally avoid using AI in your engineering work?',
+          a: 'Walk through a concrete failure mode (an outdated Spring/Kafka API, subtle transaction/retry bug, or missing null/security check) that you caught via unit tests or code review. Emphasize that humans own system architecture, security boundaries, production incident decisions, and sensitive/PII data boundaries.'
+        }
+      ]
+    },
+
+    // ==================== WEEK 6 ====================
+    {
+      id: 'w6-jobs-6', week: 6, track: 'JOBS', duration: '60m',
+      title: 'Job Search 6 (Jan 26 – Feb 15): Final Rounds, Negotiation & H-1B Lock-In',
+      desc: 'Close offers before mid-February, negotiate base salary toward OEWS Level III/IV where possible, and get written HR confirmation of March 2027 (FY 2028) H-1B lottery registration.',
+      links: [],
+      qa: [
+        {
+          q: 'Before signing an offer in February 2027, what two immigration details must be confirmed in writing?',
+          fu: 'Follow-up: Why does base salary matter more than sign-on bonus for the March 2027 lottery?',
+          a: 'Confirm (1) the company will register her in the March 2027 FY 2028 H-1B lottery, and (2) the offered base salary/worksite location. Under DHS\'s wage-weighted rule, base salary determines the OEWS prevailing wage level (1x–4x weight).'
+        }
+      ]
+    },
+    {
+      id: 'w6-hld-16', week: 6, track: 'HLD', duration: '75m',
+      title: 'HLD 16: Blank-Page Redo of 2 Weakest Designs',
+      desc: 'Pick the 2 problems she marked "Shaky" or "Needs Review" and re-draw both from scratch with zero notes (35 min each).',
+      links: [],
+      qa: [
+        {
+          q: 'Self-check: Can she now draw the full diagram, write the DB schema, and explain 2 failure modes without looking at notes?',
+          fu: 'Follow-up: Did she finish within 35 minutes?',
+          a: 'If yes, promote those sessions to "Interview Ready" so her readiness score reflects real recall.'
+        }
+      ]
+    },
+    {
+      id: 'w6-hld-17', week: 6, track: 'HLD', duration: '65m',
+      title: 'HLD 17 (Mock #4): Full Stress Test — E-Commerce Flash Sale',
+      desc: 'Aggressive follow-ups: hot keys, DB locking under contention, region failover, and 10x traffic spike.',
+      links: [],
+      qa: [
+        {
+          q: 'Stress-test probe: What if Redis crashes during the flash sale—how do you avoid overselling inventory?',
+          fu: 'Follow-up: How do you handle a user whose checkout times out right as their payment completes?',
+          a: 'Fall back to DB-backed atomic conditional update (`UPDATE stock SET qty = qty - 1 WHERE id = ? AND qty > 0`) with strict rate limiting. Handle late payment webhooks via an async reconciliation/refund workflow on Kafka.'
+        }
+      ]
+    },
+    {
+      id: 'w6-hld-18', week: 6, track: 'HLD', duration: '45m',
+      title: 'HLD 18: Quick Reference & Mutual of Omaha Final Rehearsal',
+      desc: 'Skim the Core Concepts Quick Reference and rehearse her 10-min Mutual of Omaha architecture story.',
+      links: [{ label: 'Core Concepts Quick Ref', url: 'https://www.hellointerview.com/learn/system-design/in-a-hurry/core-concepts/quick-reference' }],
+      qa: [
+        {
+          q: 'Final check: Can she summarize her Mutual of Omaha system + 2 architectural improvements in under 3 minutes if asked during a hiring-manager screen?',
+          fu: 'Follow-up: Does she have 3 thoughtful questions ready to ask interviewers about their architecture and ownership?',
+          a: 'Keep a 3-minute executive version and a 10-minute whiteboard version ready. Great closing question: "How are architecture and design reviews owned across SWE II/Senior engineers on this team?"'
+        }
+      ]
+    },
+    {
+      id: 'w6-lld-11', week: 6, track: 'LLD', duration: '55m',
+      title: 'LLD 11 (Mock #2): 45-Min Timed Java Mock — Order Checkout',
+      desc: 'Support multiple payment methods and promo codes; add a new discount mid-interview to test Open/Closed.',
+      links: [],
+      qa: [
+        {
+          q: 'Mid-interview twist: "Now add a Buy-One-Get-One promo that stacks with percentage coupons—how does your design absorb it?"',
+          fu: 'Follow-up: How do you prevent floating-point rounding bugs in Java pricing code?',
+          a: 'Use `DiscountStrategy` + `Chain of Responsibility` or `Decorator` for stackable discounts, and always use `BigDecimal` (or integer cents) instead of `double` for money.'
+        }
+      ]
+    },
+    {
+      id: 'w6-lld-12', week: 6, track: 'LLD', duration: '45m',
+      title: 'LLD 12: Java Concurrency & Own-Code Review',
+      desc: 'Review her Java solutions from Weeks 2–4 and refresh ConcurrentHashMap, ReentrantLock, AtomicInteger, ExecutorService.',
+      links: [],
+      qa: [
+        {
+          q: 'When is `ReentrantLock` better than `synchronized`, and what does `volatile` actually guarantee (and NOT guarantee)?',
+          fu: 'Follow-up: Why is `compute()` on `ConcurrentHashMap` safer than `get()` followed by `put()`?',
+          a: '`ReentrantLock` adds `tryLock(timeout)`, interruptibility, and fairness. `volatile` guarantees visibility across threads, NOT atomicity (so `count++` still needs `AtomicInteger`). `compute()` executes check-and-update atomically per bucket.'
+        }
+      ]
+    },
+    {
+      id: 'w6-dsa-11', week: 6, track: 'DSA', duration: '90m',
+      title: 'Coding 11: Essential 1D DP & Backtracking (6 Problems)',
+      desc: 'Solve: Climbing Stairs, House Robber, Coin Change, Word Break, Subsets, Combination Sum.',
+      links: [{ label: 'LeetCode Problemset', url: 'https://leetcode.com/problemset/' }],
+      qa: [
+        {
+          q: 'In Coin Change, why does greedy (always taking the largest coin) fail?',
+          fu: 'Follow-up: In Backtracking (Subsets / Combination Sum), what prevents duplicate combinations?',
+          a: 'Counterexample: coins `[1, 3, 4]` for amount `6`—greedy gives `4+1+1` (3 coins), optimal DP gives `3+3` (2 coins). Pass a `startIndex` parameter in backtracking so you only choose elements at or after the current index.'
+        }
+      ]
+    },
+    {
+      id: 'w6-dsa-12', week: 6, track: 'DSA', duration: '90m',
+      title: 'Coding 12: 2 Timed 45-Min Mock Screens',
+      desc: 'Solve 2 unseen Mediums back-to-back in 45 min each while narrating Big-O and edge cases aloud.',
+      links: [],
+      qa: [
+        {
+          q: 'Post-mock check: Did she confirm input constraints, state brute force -> optimal, and dry-run an edge case before clicking Run?',
+          fu: 'Follow-up: Did she finish cleanly within 20–22 minutes per Medium?',
+          a: 'Consistent 20-minute clean Java Mediums with narrated test cases are the exact target bar for Bellevue/Seattle SWE II and Senior screens.'
+        }
+      ]
+    },
+    {
+      id: 'w6-core-6', week: 6, track: 'CORE', duration: '45m',
+      title: 'Stack & Behavioral 6: Full Behavioral Dry Run (Amazon LPs)',
+      desc: 'Run a 30-minute rapid-fire behavioral rehearsal covering Ownership, Dive Deep, Deliver Results, and Have Backbone; Disagree and Commit.',
+      links: [],
+      qa: [
+        {
+          q: 'Tell me about a time you had to deliver a critical project with incomplete requirements or a tight deadline.',
+          fu: 'Follow-up: What specific metrics proved it succeeded, and what would you do differently next time?',
+          a: 'Use "I" instead of "we" so her personal ownership is unmistakable, quantify the outcome (latency drop, error reduction, delivery date), and share one genuine lesson learned.'
+        }
+      ]
+    }
+  ];
+
+  const COMPANIES = [
+    { id: 'c-geico', name: 'GEICO', tier: 'Tier 1A', hub: 'Bellevue, WA', metric: '11 Bellevue LCAs (FY26)', note: 'Direct insurance-tech domain match to Mutual of Omaha.' },
+    { id: 'c-visa', name: 'Visa / CyberSource', tier: 'Tier 1A', hub: 'Bellevue, WA', metric: '39 Bellevue LCAs (FY26)', note: 'High-throughput Java/Kafka payments backend.' },
+    { id: 'c-cotiviti', name: 'Cotiviti', tier: 'Tier 1A', hub: 'Bellevue, WA', metric: '12 Bellevue LCAs (FY26)', note: 'Healthcare & insurance payment analytics.' },
+    { id: 'c-fis', name: 'FIS Management Services', tier: 'Tier 1A', hub: 'Bellevue, WA', metric: '8 Bellevue LCAs (FY26)', note: 'Enterprise financial services software.' },
+    { id: 'c-truveta', name: 'Truveta', tier: 'Tier 1A', hub: 'Bellevue, WA', metric: '5 Bellevue LCAs (FY26)', note: 'Healthcare data platform in Bellevue.' },
+    { id: 'c-paypal', name: 'PayPal', tier: 'Tier 1A', hub: 'Seattle / Remote', metric: '735 FY26 approvals · $180K med.', note: 'Heavy Java/Spring/Kafka payments stack.' },
+    { id: 'c-intuit', name: 'Intuit', tier: 'Tier 1A', hub: 'Seattle / Remote', metric: '928 FY26 approvals · $185K med.', note: '98% experienced hires; strong backend Java org.' },
+    { id: 'c-jpmc', name: 'JPMorgan Chase', tier: 'Tier 1A', hub: 'Seattle / Bellevue', metric: 'Top-15 US H-1B sponsor', note: 'Major Java/Spring/Kafka engineering hub.' },
+
+    { id: 'c-tmobile', name: 'T-Mobile USA', tier: 'Tier 1B', hub: 'Bellevue, WA (HQ)', metric: '121 Bellevue LCAs (FY26)', note: 'Largest practical-interview direct sponsor in Bellevue.' },
+    { id: 'c-walmart', name: 'Walmart Global Tech', tier: 'Tier 1B', hub: 'Bellevue, WA', metric: '76 Bellevue LCAs (FY26)', note: 'Huge Java/Spring/Kafka retail & supply-chain hub.' },
+    { id: 'c-chewy', name: 'Chewy', tier: 'Tier 1B', hub: 'Bellevue, WA', metric: '58 Bellevue LCAs (FY26)', note: 'Strong Bellevue engineering center; practical backend loops.' },
+    { id: 'c-ebay', name: 'eBay', tier: 'Tier 1B', hub: 'Bellevue, WA', metric: '52 Bellevue LCAs (FY26)', note: 'Long-standing Java microservices & Kafka stack.' },
+    { id: 'c-zoom', name: 'Zoom', tier: 'Tier 1B', hub: 'Bellevue, WA', metric: '39 Bellevue LCAs (FY26)', note: '$175K FY26 median base; Bellevue engineering hub.' },
+    { id: 'c-sap', name: 'SAP Concur / SAP', tier: 'Tier 1B', hub: 'Bellevue, WA', metric: '21 Bellevue LCAs (FY26)', note: 'Enterprise travel & expense backend platform.' },
+    { id: 'c-walgreens', name: 'Walgreens', tier: 'Tier 1B', hub: 'Bellevue, WA', metric: '17 Bellevue LCAs (FY26)', note: 'Retail & healthcare enterprise tech hub.' },
+    { id: 'c-flexport', name: 'Flexport', tier: 'Tier 1B', hub: 'Bellevue, WA', metric: '17 Bellevue LCAs (FY26)', note: 'Logistics & supply-chain platform.' },
+    { id: 'c-uipath', name: 'UiPath', tier: 'Tier 1B', hub: 'Bellevue, WA', metric: '16 Bellevue LCAs (FY26)', note: 'Enterprise automation software.' },
+    { id: 'c-smartsheet', name: 'Smartsheet', tier: 'Tier 1B', hub: 'Bellevue, WA (HQ)', metric: '13 Bellevue LCAs (FY26)', note: 'Bellevue HQ; enterprise SaaS engineering.' },
+    { id: 'c-okta', name: 'Okta', tier: 'Tier 1B', hub: 'Bellevue, WA', metric: '13 Bellevue LCAs (FY26)', note: 'Identity/security cloud services.' },
+    { id: 'c-egencia', name: 'Egencia', tier: 'Tier 1B', hub: 'Bellevue, WA', metric: '10 Bellevue LCAs (FY26)', note: 'Corporate travel backend systems.' },
+    { id: 'c-icertis', name: 'Icertis', tier: 'Tier 1B', hub: 'Bellevue, WA (HQ)', metric: '6 Bellevue LCAs (FY26)', note: 'Enterprise contract-intelligence SaaS.' },
+    { id: 'c-paccar', name: 'PACCAR', tier: 'Tier 1B', hub: 'Bellevue, WA (HQ)', metric: '6 Bellevue LCAs (FY26)', note: 'Industrial/connected-vehicle software.' },
+
+    { id: 'c-lti', name: 'LTIMindtree', tier: 'Tier 2', hub: 'Bellevue, WA', metric: '116 Bellevue LCAs (FY26)', note: 'Fast-loop Spring Boot/Kafka backup sponsor.' },
+    { id: 'c-infosys', name: 'Infosys', tier: 'Tier 2', hub: 'Bellevue, WA', metric: '81 Bellevue LCAs (FY26)', note: 'High-volume H-1B sponsor; stack-focused screens.' },
+    { id: 'c-wipro', name: 'Wipro', tier: 'Tier 2', hub: 'Bellevue, WA', metric: '30 Bellevue LCAs (FY26)', note: 'Enterprise Java/Kafka client placements.' },
+    { id: 'c-tcs', name: 'TCS', tier: 'Tier 2', hub: 'Bellevue, WA', metric: '29 Bellevue LCAs (FY26)', note: 'High-volume H-1B filer across US clients.' },
+    { id: 'c-ust', name: 'UST Global', tier: 'Tier 2', hub: 'Bellevue, WA', metric: '25 Bellevue LCAs (FY26)', note: 'Active Bellevue tech-services sponsor.' },
+    { id: 'c-cognizant', name: 'Cognizant', tier: 'Tier 2', hub: 'Bellevue, WA', metric: '17 Bellevue LCAs (FY26)', note: 'Top-5 overall US H-1B sponsor.' },
+    { id: 'c-ey', name: 'Ernst & Young (EY)', tier: 'Tier 2', hub: 'Bellevue / Seattle', metric: '11 Bellevue LCAs (FY26)', note: 'Tech consulting & financial-services engineering.' },
+    { id: 'c-capgemini', name: 'Capgemini', tier: 'Tier 2', hub: 'Bellevue, WA', metric: '11 Bellevue LCAs (FY26)', note: 'Enterprise cloud/Java consulting.' },
+    { id: 'c-accenture', name: 'Accenture', tier: 'Tier 2', hub: 'Bellevue / Seattle', metric: '8 Bellevue LCAs (FY26)', note: 'Large enterprise modernization practice.' },
+    { id: 'c-deloitte', name: 'Deloitte Consulting', tier: 'Tier 2', hub: 'Bellevue / Seattle', metric: '5 Bellevue LCAs (FY26)', note: 'Strong financial/insurance tech advisory.' },
+
+    { id: 'c-uw', name: 'University of Washington (UW)', tier: 'Tier 3', hub: 'Seattle, WA', metric: '622 LCAs (FY24–26) · Cap-Exempt', note: 'Skips March lottery. Target UW-IT / UW Medicine backend SWE or RSE roles; apply 4+ mo early.' },
+
+    { id: 'c-amazon', name: 'Amazon / AWS', tier: 'Tier 4', hub: 'Bellevue / Seattle', metric: '16,876 FY26 · $163K med.', note: 'Largest local H-1B sponsor; heavy HLD + LP bar.' },
+    { id: 'c-msft', name: 'Microsoft', tier: 'Tier 4', hub: 'Redmond / Bellevue', metric: '3,828 FY26 · $177K med.', note: 'Strong SWE II / Senior backend roles.' },
+    { id: 'c-salesforce', name: 'Salesforce', tier: 'Tier 4', hub: 'Bellevue, WA', metric: '185 Bellevue LCAs · $202K med.', note: 'Very high Java backend overlap + top pay.' },
+    { id: 'c-oracle', name: 'Oracle', tier: 'Tier 4', hub: 'Seattle / Remote', metric: '2,248 FY26 · $145K med.', note: 'OCI cloud services in Seattle.' },
+    { id: 'c-linkedin', name: 'LinkedIn', tier: 'Tier 4', hub: 'Bellevue, WA', metric: '48 Bellevue LCAs · $180K med.', note: 'Creators of Apache Kafka; strong domain fit.' },
+    { id: 'c-docusign', name: 'DocuSign', tier: 'Tier 4', hub: 'Seattle, WA', metric: '156 FY26 · $201K med.', note: 'High base pay = strong wage-weighted odds.' }
+  ];
+
+  let state = {
+    completed: {},
+    confidence: {},   // id -> 'untested' | 'shaky' | 'review' | 'ready'
+    notes: {},        // id -> string
+    expanded: {},     // id -> boolean
+    revealedAns: {},  // 'id-idx' -> boolean
+    companyStatus: {},
+    activeTab: 'plan',
+    weekFilter: 'all',
+    trackFilter: 'all',
+    hideDone: false,
+    shakyOnly: false,
+    companySearch: '',
+    companyTier: 'all',
+    geminiKey: '',
+    syncUrl: '',
+    syncToken: '',
+    syncState: 'local', // 'local' | 'syncing' | 'synced' | 'error'
+    lastSyncedAt: '',
+    activeCoachSession: null,
+    chatHistory: []   // { role: 'user'|'model', text: string }
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('swe_prep_hub_2027_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state.completed = parsed.completed || {};
+          state.confidence = parsed.confidence || {};
+          state.notes = parsed.notes || {};
+          state.companyStatus = parsed.companyStatus || {};
+        }
+      }
+      state.geminiKey = localStorage.getItem(API_KEY_STORAGE) || '';
+      const syncRaw = localStorage.getItem(SYNC_CFG_STORAGE);
+      if (syncRaw) {
+        const scfg = JSON.parse(syncRaw);
+        state.syncUrl = scfg.url || '';
+        state.syncToken = scfg.token || '';
+      }
+    } catch (e) {
+      // Ignore storage errors
+    }
+  }
+
+  function setSyncIndicator(status, label) {
+    state.syncState = status;
+    const dot = document.getElementById('sync-dot');
+    const txt = document.getElementById('sync-status-text');
+    if (dot) {
+      dot.className = 'inline-block w-2 h-2 rounded-full ' + (
+        status === 'synced' ? 'bg-emerald-500' :
+        status === 'syncing' ? 'bg-amber-400 animate-pulse' :
+        status === 'error' ? 'bg-rose-500' : 'bg-slate-400'
+      );
+    }
+    if (txt && label) txt.textContent = label;
+  }
+
+  function buildSummaryRows() {
+    const rows = [['Type', 'Week / Tier', 'Name', 'Status / Done', 'Confidence', 'Notes']];
+    SESSIONS.forEach(s => {
+      rows.push([
+        s.track,
+        'Week ' + s.week,
+        s.title,
+        state.completed[s.id] ? 'Done' : 'Pending',
+        state.confidence[s.id] || 'untested',
+        state.notes[s.id] || ''
+      ]);
+    });
+    COMPANIES.forEach(c => {
+      rows.push([
+        'Company',
+        c.tier,
+        c.name,
+        state.companyStatus[c.id] || 'Not Applied',
+        c.hub,
+        c.metric
+      ]);
+    });
+    return rows;
+  }
+
+  let syncDebounceTimer = null;
+  function scheduleCloudPush() {
+    if (!state.syncUrl) return;
+    setSyncIndicator('syncing', 'Syncing changes to Google Sheet...');
+    clearTimeout(syncDebounceTimer);
+    syncDebounceTimer = setTimeout(() => { pushToSheet(true); }, 1500);
+  }
+
+  async function pushToSheet(silent) {
+    if (!state.syncUrl) {
+      if (!silent) showToast('Paste your Apps Script URL first');
+      return;
+    }
+    setSyncIndicator('syncing', 'Pushing to Google Sheet...');
+    try {
+      const res = await fetch(state.syncUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          token: state.syncToken,
+          data: {
+            completed: state.completed,
+            confidence: state.confidence,
+            notes: state.notes,
+            companyStatus: state.companyStatus
+          },
+          summaryRows: buildSummaryRows()
+        })
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'Sync failed');
+      state.lastSyncedAt = json.updatedAt || new Date().toISOString();
+      setSyncIndicator('synced', 'Synced to Google Sheet · ' + new Date(state.lastSyncedAt).toLocaleTimeString());
+      if (!silent) showToast('Saved to Google Sheet');
+    } catch (err) {
+      setSyncIndicator('error', 'Sync error: ' + (err.message || 'Check URL & permissions'));
+      if (!silent) showToast('Could not push to Sheet — check URL/access');
+    }
+  }
+
+  async function pullFromSheet(silent) {
+    if (!state.syncUrl) {
+      if (!silent) showToast('Paste your Apps Script URL first');
+      return;
+    }
+    setSyncIndicator('syncing', 'Loading from Google Sheet...');
+    try {
+      const sep = state.syncUrl.includes('?') ? '&' : '?';
+      const url = state.syncToken ? (state.syncUrl + sep + 'token=' + encodeURIComponent(state.syncToken)) : state.syncUrl;
+      const res = await fetch(url);
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'Pull failed');
+      if (json.data) {
+        state.completed = json.data.completed || {};
+        state.confidence = json.data.confidence || {};
+        state.notes = json.data.notes || {};
+        state.companyStatus = json.data.companyStatus || {};
+        saveState(true);
+        updateProgress();
+        renderSessions();
+        renderCompanies();
+  if (state.syncUrl) {
+    pullFromSheet(true);
+  } else {
+    setSyncIndicator('local', 'Not connected · Saving locally in browser');
+  }
+      }
+      state.lastSyncedAt = json.updatedAt || new Date().toISOString();
+      setSyncIndicator('synced', 'Connected · Last synced ' + (json.updatedAt ? new Date(json.updatedAt).toLocaleTimeString() : 'now'));
+      if (!silent) showToast(json.data ? 'Pulled latest progress from Sheet' : 'Connected! Sheet is empty — click Push to seed it.');
+    } catch (err) {
+      setSyncIndicator('error', 'Sync error: ' + (err.message || 'Check URL & permissions'));
+      if (!silent) showToast('Could not pull from Sheet — check URL/access');
+    }
+  }
+
+  function saveState(skipCloud) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        completed: state.completed,
+        confidence: state.confidence,
+        notes: state.notes,
+        companyStatus: state.companyStatus
+      }));
+    } catch (e) {
+      // Ignore storage errors
+    }
+    if (!skipCloud) scheduleCloudPush();
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('opacity-0', 'pointer-events-none');
+    el.classList.add('opacity-100');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+      el.classList.remove('opacity-100');
+      el.classList.add('opacity-0', 'pointer-events-none');
+    }, 2400);
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(successMsg);
+    } catch (e) {
+      showToast('Unable to copy automatically');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function trackTechnicalRubric(track) {
+    if (track === 'HLD') {
+      return [
+        '- Concrete scale & math: push for QPS, storage, bandwidth, and p99 latency numbers rather than vague "high scale" hand-waving.',
+        '- Data modeling & storage internals: exact DB schema, primary/partition/sharding keys, indexing, replication lag, and consistency vs. availability trade-offs (CAP/PACELC).',
+        '- Caching, queues & async reliability: cache key design, TTL/invalidation, hot-key stampedes, Kafka partition keys, consumer lag, idempotency keys, DLQs, and transactional outbox.',
+        '- Live failure injection: inject at least 2 realistic failures (e.g., Redis down, Kafka broker/consumer crash, 10x traffic spike, downstream timeout) and force me to trace the exact blast radius and mitigation.'
+      ].join('\n');
+    }
+    if (track === 'LLD') {
+      return [
+        '- Clean OOP & SOLID boundaries: exact Java classes, interfaces, generics, and method signatures—challenge bloated God classes or rigid if-else chains.',
+        '- Design pattern justification: make me defend why a specific pattern (Strategy, State, Factory, Observer, Builder) fits instead of over-engineering.',
+        '- Java concurrency & thread-safety: probe race conditions, ConcurrentHashMap vs. synchronized vs. ReentrantLock/ReadWriteLock, Atomic* classes, immutability, and deadlock prevention.',
+        '- Live requirement twist: midway through, inject a new product requirement (new pricing rule, cancellation policy, or rate-limit tier) and verify which classes change without breaking Open/Closed.'
+      ].join('\n');
+    }
+    if (track === 'DSA') {
+      return [
+        '- Brute-force to optimal progression: require me to state the brute-force complexity first, identify the bottleneck, and justify the invariant/state transition for the optimal approach.',
+        '- Complexity & data structure trade-offs: exact time and auxiliary space complexity (worst-case vs. amortized) and why this structure beats alternatives.',
+        '- Nasty edge-case dry run: force a line-by-line trace on empty/single inputs, duplicates, negative values, integer overflow, cycles, or skewed trees.',
+        '- Java-specific pitfalls: probe Integer equals vs. ==, PriorityQueue comparator overflow, ArrayDeque vs. Stack, StringBuilder vs. String concat, and recursion stack limits.'
+      ].join('\n');
+    }
+    if (track === 'CORE') {
+      return [
+        '- Production internals (Java / Spring Boot / Kafka / SQL): probe JVM GC pauses, Spring @Transactional proxy self-invocation traps, SQL isolation levels/phantom reads/deadlocks, Kafka acks=all + min.insync.replicas + idempotence + consumer rebalancing, and Resilience4j circuit breakers with jitter.',
+        '- Senior-scope behavioral rigor: if this is a STAR story, push back anytime I say "we" instead of "I", skip quantifiable production metrics, or gloss over concrete trade-offs and disagreements.'
+      ].join('\n');
+    }
+    if (track === 'AI') {
+      return [
+        '- AI-assisted coding & PR verification: probe how I scope small prompts, catch subtle security vulnerabilities, N+1 queries, race conditions, and silent failures in generated code, and decide between manual edits vs. re-prompting.',
+        '- Enterprise RAG / LLM backend architecture: probe Kafka CDC ingestion for doc freshness and hard deletes, hybrid BM25 + vector retrieval + reranking, pre-filter vs. post-filter multi-tenant ACL security, grounded citations, offline/online hallucination evals, SSE streaming, and token rate limits.',
+        '- Concrete workflow proof: reject vague claims ("I use AI to code faster") and require specific verification artifacts and boundaries.'
+      ].join('\n');
+    }
+    return [
+      '- Strategic specificity: probe concrete metrics, resume impact framing, H-1B March 2027 timeline/backup triggers, and realistic recruiter/hiring-manager objection handling.'
+    ].join('\n');
+  }
+
+  function buildGeminiPrompt(session) {
+    if (!session) {
+      return [
+        'Use Guided Learning (Socratic tutor + Senior Staff Interviewer mode) to run a deep technical check on Java, Spring Boot, Kafka, and Backend System Design.',
+        '',
+        'My profile: Mid-senior backend SWE (Java, Spring Boot, Apache Kafka) targeting Senior Backend roles in Seattle/Bellevue.',
+        '',
+        'Guided Learning Rules:',
+        '1. Do NOT give away full answers or lecture upfront. Ask ONE sharp, scenario-based technical question at a time and wait for my response.',
+        '2. Never accept surface-level buzzwords (e.g., "add Redis", "use Kafka", "make it thread-safe"). Force me to specify exact schemas, keys, concurrency primitives, numbers, and failure behavior.',
+        '3. If I am partially right or stuck, give a narrow Socratic hint to guide my reasoning rather than revealing the solution—only explain the concept after 2 failed attempts.',
+        '4. Run 5 escalating rounds (intuition -> deep mechanics -> edge cases -> production failure injection -> trade-offs), then give a blunt Gap Report and rate my readiness as Shaky, Needs Review, or Interview Ready.'
+      ].join('\n');
+    }
+
+    const qaList = (session.qa || []);
+    const checkpoints = qaList.length
+      ? qaList.map((item, i) => `  ${i + 1}. Core probe: ${item.q}${item.fu ? ' | Escalation: ' + item.fu : ''}`).join('\n')
+      : '  1. Probe the core architectural/implementation trade-offs and failure modes of this chapter.';
+
+    return [
+      'I just finished studying this chapter and want to use Gemini Guided Learning to deeply test my understanding—not just get quick answers.',
+      '',
+      '=== CONTEXT ===',
+      `Chapter: "${session.title}" (${session.track})`,
+      `Scope Covered: ${session.desc}`,
+      'My Background: Mid-senior backend software engineer (Java, Spring Boot, Apache Kafka) preparing for Senior Backend SWE interviews in Seattle/Bellevue (Amazon / Walmart / Visa / Chewy / Intuit bar).',
+      '',
+      '=== GUIDED LEARNING & PROBING RULES ===',
+      '1. Act as a strict, encouraging Staff-level technical tutor in Guided Learning mode. Ask ONE focused, technically demanding question at a time and WAIT for my reply.',
+      '2. Zero hand-waving allowed: if I drop a buzzword (like "use a cache", "add Kafka", "use a lock", or "O(n)"), immediately challenge me on exact keys, data structures, wire/storage format, concurrency semantics, and failure cases before moving on.',
+      '3. Socratic scaffolding: do NOT dump the full solution when I miss something. Give a targeted guiding question or hint so I derive the fix myself; only explain concisely if I miss twice.',
+      '4. Escalate across 5–6 turns: (a) baseline mental model -> (b) low-level mechanics -> (c) concrete edge case or requirement twist -> (d) production failure-mode injection -> (e) trade-off defense.',
+      '',
+      '=== TECHNICAL DEPTH RUBRIC FOR THIS TRACK ===',
+      trackTechnicalRubric(session.track),
+      '',
+      '=== MUST-COVER CHECKPOINTS (weave naturally, do not ask all at once) ===',
+      checkpoints,
+      '',
+      '=== END-OF-SESSION OUTPUT ===',
+      'After 5–6 turns (or when I say "grade me"), give me:',
+      '- What I explained at a Senior/Staff bar',
+      '- Specific technical blind spots or hand-wavy gaps exposed',
+      '- One concrete 15-minute drill to fix my weakest gap',
+      '- Final tracker readiness rating: Shaky / Needs Review / Interview Ready',
+      '',
+      'Start now with Question 1: a realistic, concrete scenario that tests whether I truly understand this chapter beyond surface definitions.'
+    ].join('\n');
+  }
+
+  function updateProgress() {
+    const total = SESSIONS.length;
+    const hldTotal = SESSIONS.filter(s => s.track === 'HLD').length;
+    const lldTotal = SESSIONS.filter(s => s.track === 'LLD').length;
+    const dsaTotal = SESSIONS.filter(s => s.track === 'DSA').length;
+
+    const doneAll = SESSIONS.filter(s => state.completed[s.id]).length;
+    const doneHld = SESSIONS.filter(s => s.track === 'HLD' && state.completed[s.id]).length;
+    const doneLld = SESSIONS.filter(s => s.track === 'LLD' && state.completed[s.id]).length;
+    const doneDsa = SESSIONS.filter(s => s.track === 'DSA' && state.completed[s.id]).length;
+
+    const readyCount = SESSIONS.filter(s => state.confidence[s.id] === 'ready').length;
+    const shakyCount = SESSIONS.filter(s => state.confidence[s.id] === 'shaky' || state.confidence[s.id] === 'review').length;
+
+    const pct = total > 0 ? Math.round((doneAll / total) * 100) : 0;
+    const readyPct = total > 0 ? Math.round((readyCount / total) * 100) : 0;
+
+    document.getElementById('stat-overall-pct').textContent = pct + '%';
+    document.getElementById('stat-overall-count').textContent = doneAll + ' / ' + total + ' sessions';
+    document.getElementById('bar-overall').style.width = pct + '%';
+
+    document.getElementById('stat-ready-pct').textContent = readyPct + '%';
+    document.getElementById('stat-ready-detail').textContent = readyCount + ' ready · ' + shakyCount + ' weak';
+    document.getElementById('bar-ready').style.width = readyPct + '%';
+
+    document.getElementById('stat-hld-count').textContent = doneHld + ' / ' + hldTotal;
+    document.getElementById('bar-hld').style.width = (hldTotal ? Math.round((doneHld / hldTotal) * 100) : 0) + '%';
+
+    document.getElementById('stat-lld-count').textContent = doneLld + ' / ' + lldTotal;
+    document.getElementById('bar-lld').style.width = (lldTotal ? Math.round((doneLld / lldTotal) * 100) : 0) + '%';
+
+    document.getElementById('stat-dsa-count').textContent = doneDsa + ' / ' + dsaTotal;
+    document.getElementById('bar-dsa').style.width = (dsaTotal ? Math.round((doneDsa / dsaTotal) * 100) : 0) + '%';
+  }
+
+  function trackBadge(track) {
+    if (track === 'HLD') return '<span class="px-2 py-0.5 text-xs font-semibold rounded bg-emerald-100 text-emerald-800">HLD</span>';
+    if (track === 'LLD') return '<span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">LLD</span>';
+    if (track === 'DSA') return '<span class="px-2 py-0.5 text-xs font-semibold rounded bg-blue-100 text-blue-800">Coding</span>';
+    if (track === 'CORE') return '<span class="px-2 py-0.5 text-xs font-semibold rounded bg-purple-100 text-purple-800">Stack/LP</span>';
+    if (track === 'AI') return '<span class="px-2 py-0.5 text-xs font-semibold rounded bg-cyan-100 text-cyan-800">AI Fluency</span>';
+    return '<span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">Job Search</span>';
+  }
+
+  function confSelectClass(val) {
+    if (val === 'ready') return 'bg-emerald-50 border-emerald-300 text-emerald-800';
+    if (val === 'review') return 'bg-amber-50 border-amber-300 text-amber-800';
+    if (val === 'shaky') return 'bg-rose-50 border-rose-300 text-rose-800';
+    return 'bg-white border-slate-300 text-slate-600';
+  }
+
+  function renderSessions() {
+    const container = document.getElementById('sessions-container');
+    const weeksToShow = state.weekFilter === 'all' ? [1, 2, 3, 4, 5, 6] : [Number(state.weekFilter)];
+    let html = '';
+    let visibleCount = 0;
+
+    weeksToShow.forEach(w => {
+      const items = SESSIONS.filter(s => {
+        if (s.week !== w) return false;
+        if (state.trackFilter !== 'all' && s.track !== state.trackFilter) return false;
+        if (state.hideDone && state.completed[s.id]) return false;
+        if (state.shakyOnly && !(state.confidence[s.id] === 'shaky' || state.confidence[s.id] === 'review')) return false;
+        return true;
+      });
+      if (items.length === 0) return;
+      visibleCount += items.length;
+
+      const weekAll = SESSIONS.filter(s => s.week === w);
+      const weekDone = weekAll.filter(s => state.completed[s.id]).length;
+
+      html += `
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <div class="px-4 sm:px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">${WEEK_THEMES[w]}</h2>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-700 whitespace-nowrap">${weekDone} / ${weekAll.length} done</span>
+          </div>
+          <div class="divide-y divide-slate-100">
+            ${items.map(s => {
+              const checked = !!state.completed[s.id];
+              const conf = state.confidence[s.id] || 'untested';
+              const isOpen = !!state.expanded[s.id];
+              const noteVal = state.notes[s.id] || '';
+              const linksHtml = s.links.length
+                ? `<div class="flex flex-wrap gap-2 mt-2.5">${s.links.map(l =>
+                    `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">${l.label} ↗</a>`
+                  ).join('')}</div>`
+                : '';
+
+              const drawerHtml = isOpen ? `
+                <div class="mt-3.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-800">Self-Check Interview Questions &amp; Follow-Ups</span>
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" data-copy-prompt="${s.id}" class="btn-copy-prompt px-2.5 py-1 text-xs font-medium rounded-md bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Copy Guided Learning Prompt</button>
+                      <button type="button" data-open-coach="${s.id}" class="btn-open-coach px-2.5 py-1 text-xs font-semibold rounded-md bg-emerald-600 text-white hover:bg-emerald-700">Practice with Gemini</button>
+                    </div>
+                  </div>
+                  ${(s.qa || []).map((item, idx) => {
+                    const ansKey = s.id + '-' + idx;
+                    const shown = !!state.revealedAns[ansKey];
+                    return `
+                      <div class="bg-white rounded-lg p-3 border border-slate-200 space-y-1.5">
+                        <p class="text-xs sm:text-sm font-semibold text-slate-900">Q: ${escapeHtml(item.q)}</p>
+                        <p class="text-xs text-indigo-700 font-medium">${escapeHtml(item.fu)}</p>
+                        <button type="button" data-toggle-ans="${ansKey}" class="btn-toggle-ans text-xs font-semibold text-slate-600 underline hover:text-slate-900 mt-1">
+                          ${shown ? 'Hide Key Answer Points' : 'Show Key Answer Points'}
+                        </button>
+                        ${shown ? `<p class="text-xs text-slate-700 bg-emerald-50 border border-emerald-200 rounded-md p-2.5 mt-1.5 leading-relaxed">${escapeHtml(item.a)}</p>` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Personal Notes / Gaps Found</label>
+                    <textarea data-note-id="${s.id}" rows="2" placeholder="Jot down what felt shaky or what to review before the real interview..." class="session-note w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(noteVal)}</textarea>
+                  </div>
+                </div>
+              ` : '';
+
+              return `
+                <div class="p-4 sm:px-5 hover:bg-slate-50/50 transition ${checked ? 'session-done' : ''}">
+                  <div class="flex items-start gap-3">
+                    <input type="checkbox" data-session-id="${s.id}" ${checked ? 'checked' : ''} class="session-cb mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                          ${trackBadge(s.track)}
+                          <span class="text-xs font-mono text-slate-500">${s.duration}</span>
+                          <span class="session-title text-sm sm:text-base font-semibold text-slate-900">${s.title}</span>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                          <select data-conf-id="${s.id}" aria-label="Confidence level" class="session-conf text-xs font-semibold rounded-lg border px-2 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500 ${confSelectClass(conf)}">
+                            <option value="untested" ${conf === 'untested' ? 'selected' : ''}>Untested</option>
+                            <option value="shaky" ${conf === 'shaky' ? 'selected' : ''}>Shaky</option>
+                            <option value="review" ${conf === 'review' ? 'selected' : ''}>Needs Review</option>
+                            <option value="ready" ${conf === 'ready' ? 'selected' : ''}>Interview Ready</option>
+                          </select>
+                          <button type="button" data-expand-id="${s.id}" class="btn-expand px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">
+                            ${isOpen ? 'Hide Q&A' : 'Quiz & Notes'}
+                          </button>
+                        </div>
+                      </div>
+                      <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${s.desc}</p>
+                      ${linksHtml}
+                      ${drawerHtml}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    });
+
+    if (visibleCount === 0) {
+      html = `
+        <div class="bg-white rounded-xl border border-slate-200 p-8 text-center">
+          <p class="text-sm font-medium text-slate-700">No sessions match your current filters.</p>
+          <p class="text-xs text-slate-500 mt-1">Try unchecking "Weak spots only" or "Hide completed".</p>
+        </div>
+      `;
+    }
+    container.innerHTML = html;
+  }
+
+  function updatePipelineCounts() {
+    let applied = 0, screening = 0, interviewing = 0, offer = 0;
+    COMPANIES.forEach(c => {
+      const st = state.companyStatus[c.id] || 'Not Applied';
+      if (st === 'Applied') applied++;
+      else if (st === 'Screening') screening++;
+      else if (st === 'Interviewing') interviewing++;
+      else if (st === 'Offer') offer++;
+    });
+    document.getElementById('pipe-applied').textContent = applied;
+    document.getElementById('pipe-screening').textContent = screening;
+    document.getElementById('pipe-interviewing').textContent = interviewing;
+    document.getElementById('pipe-offer').textContent = offer;
+  }
+
+  function statusSelectClasses(st) {
+    if (st === 'Offer') return 'bg-emerald-50 border-emerald-300 text-emerald-800';
+    if (st === 'Interviewing') return 'bg-amber-50 border-amber-300 text-amber-800';
+    if (st === 'Screening') return 'bg-blue-50 border-blue-300 text-blue-800';
+    if (st === 'Applied') return 'bg-indigo-50 border-indigo-300 text-indigo-800';
+    return 'bg-white border-slate-300 text-slate-700';
+  }
+
+  function renderCompanies() {
+    const container = document.getElementById('companies-container');
+    const q = state.companySearch.trim().toLowerCase();
+    const filtered = COMPANIES.filter(c => {
+      if (state.companyTier !== 'all' && c.tier !== state.companyTier) return false;
+      if (q && !(c.name.toLowerCase().includes(q) || c.hub.toLowerCase().includes(q) || c.note.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="col-span-full bg-white rounded-xl border border-slate-200 p-8 text-center text-sm text-slate-600">No companies match "${escapeHtml(state.companySearch)}".</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(c => {
+      const st = state.companyStatus[c.id] || 'Not Applied';
+      const statuses = ['Not Applied', 'Applied', 'Screening', 'Interviewing', 'Offer'];
+      return `
+        <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">${c.name}</h3>
+                <div class="text-xs text-slate-500 mt-0.5">${c.hub} · <span class="font-medium text-slate-700">${c.tier}</span></div>
+              </div>
+              <select data-company-id="${c.id}" class="company-status text-xs font-semibold rounded-lg border px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 ${statusSelectClasses(st)}">
+                ${statuses.map(opt => `<option value="${opt}" ${st === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+              </select>
+            </div>
+            <div class="text-xs font-mono text-indigo-700 mt-2">${c.metric}</div>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${c.note}</p>
+          </div>
+        </div>
+      `;
+    }).join('');
+    updatePipelineCounts();
+  }
+
+  function switchTab(tab) {
+    state.activeTab = tab;
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      const isActive = btn.dataset.tab === tab;
+      btn.classList.toggle('border-indigo-600', isActive);
+      btn.classList.toggle('text-indigo-700', isActive);
+      btn.classList.toggle('font-semibold', isActive);
+      btn.classList.toggle('border-transparent', !isActive);
+      btn.classList.toggle('text-slate-600', !isActive);
+      btn.classList.toggle('font-medium', !isActive);
+    });
+    document.getElementById('view-plan').classList.toggle('hidden', tab !== 'plan');
+    document.getElementById('view-companies').classList.toggle('hidden', tab !== 'companies');
+    document.getElementById('view-scripts').classList.toggle('hidden', tab !== 'scripts');
+  }
+
+  // Gemini Live Coach Modal
+  function renderChatLog() {
+    const log = document.getElementById('gemini-chat-log');
+    if (state.chatHistory.length === 0) {
+      log.innerHTML = `<p class="text-xs text-slate-500">Ready to start.</p>`;
+      return;
+    }
+    log.innerHTML = state.chatHistory.map(m => {
+      const isUser = m.role === 'user';
+      return `
+        <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[85%] rounded-xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${isUser ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-800 border border-slate-200'}">${escapeHtml(m.text)}</div>
+        </div>
+      `;
+    }).join('');
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function openGeminiCoach(sessionId) {
+    const session = sessionId ? SESSIONS.find(s => s.id === sessionId) : null;
+    state.activeCoachSession = session;
+    document.getElementById('gemini-modal-title').textContent = session ? `Gemini Coach · ${session.title}` : 'Gemini Interactive Interview Coach';
+    document.getElementById('gemini-modal-sub').textContent = session ? `${session.track} · Live probing Q&A` : 'Paste a Gemini API key for live Q&A, or copy the prompt into Gemini Web';
+    document.getElementById('gemini-api-key').value = state.geminiKey;
+
+    const firstQ = session && session.qa && session.qa.length
+      ? `Let's test your readiness on "${session.title}".\n\nOpening Question:\n${session.qa[0].q}\n\nType your answer below (with a Gemini API key saved above for live AI follow-ups, or click "Copy Prompt for Gemini Web" to run this session in Gemini).`
+      : 'Welcome to the Gemini Interview Coach! Save your optional Gemini API key above to practice live Q&A right here, or open any session\'s "Quiz & Notes" drawer and click "Copy Gemini Prompt".';
+
+    state.chatHistory = [{ role: 'model', text: firstQ }];
+    renderChatLog();
+
+    const modal = document.getElementById('gemini-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  async function sendGeminiMessage() {
+    const inputEl = document.getElementById('gemini-user-input');
+    const sendBtn = document.getElementById('btn-gemini-send');
+    const text = inputEl.value.trim();
+    if (!text) return;
+
+    state.chatHistory.push({ role: 'user', text });
+    inputEl.value = '';
+    renderChatLog();
+
+    if (!state.geminiKey) {
+      const s = state.activeCoachSession;
+      const hint = s && s.qa && s.qa.length
+        ? `No Gemini API key is saved yet—so here is the built-in follow-up & model check:\n\n${s.qa[0].fu}\n\nKey Answer Points:\n${s.qa[0].a}\n\nTip: Paste a free Gemini API key above for live adaptive grading, or click "Copy Prompt for Gemini Web".`
+        : 'Paste your optional Gemini API key above and click Save Key for live AI follow-ups, or click "Copy Prompt for Gemini Web".';
+      state.chatHistory.push({ role: 'model', text: hint });
+      renderChatLog();
+      return;
+    }
+
+    sendBtn.disabled = true;
+    state.chatHistory.push({ role: 'model', text: 'Thinking...' });
+    renderChatLog();
+
+    try {
+      const systemInstruction = buildGeminiPrompt(state.activeCoachSession);
+      const contents = state.chatHistory
+        .slice(0, -1)
+        .map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] }));
+
+      const res = await fetch(
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(state.geminiKey),
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents
+          })
+        }
+      );
+      const data = await res.json();
+      state.chatHistory.pop();
+      if (!res.ok) {
+        const errMsg = (data && data.error && data.error.message) ? data.error.message : 'API request failed.';
+        state.chatHistory.push({ role: 'model', text: `Gemini API error: ${errMsg}\n\nYou can still click "Copy Prompt for Gemini Web" to practice in Gemini.` });
+      } else {
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'No response received.';
+        state.chatHistory.push({ role: 'model', text: reply });
+      }
+    } catch (err) {
+      state.chatHistory.pop();
+      state.chatHistory.push({ role: 'model', text: 'Could not reach Gemini API from this browser. Click "Copy Prompt for Gemini Web" above to run this mock directly in Gemini.' });
+    } finally {
+      sendBtn.disabled = false;
+      renderChatLog();
+    }
+  }
+
+  function bindEvents() {
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('week-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.week-pill');
+      if (!btn) return;
+      state.weekFilter = btn.dataset.week;
+      document.querySelectorAll('.week-pill').forEach(b => {
+        const active = b.dataset.week === state.weekFilter;
+        b.className = active
+          ? 'week-pill px-3 py-1.5 text-xs font-semibold rounded-full bg-slate-900 text-white'
+          : 'week-pill px-3 py-1.5 text-xs font-medium rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      renderSessions();
+    });
+
+    document.getElementById('track-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.track-pill');
+      if (!btn) return;
+      state.trackFilter = btn.dataset.track;
+      document.querySelectorAll('.track-pill').forEach(b => {
+        const active = b.dataset.track === state.trackFilter;
+        b.className = active
+          ? 'track-pill px-3 py-1 text-xs font-semibold rounded-lg bg-indigo-100 text-indigo-800'
+          : 'track-pill px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      renderSessions();
+    });
+
+    document.getElementById('toggle-hide-done').addEventListener('change', (e) => {
+      state.hideDone = e.target.checked;
+      renderSessions();
+    });
+
+    document.getElementById('toggle-shaky-only').addEventListener('change', (e) => {
+      state.shakyOnly = e.target.checked;
+      renderSessions();
+    });
+
+    // Delegated events inside sessions container
+    const sc = document.getElementById('sessions-container');
+    sc.addEventListener('change', (e) => {
+      const cb = e.target.closest('.session-cb');
+      if (cb) {
+        const id = cb.dataset.sessionId;
+        if (cb.checked) state.completed[id] = true;
+        else delete state.completed[id];
+        saveState();
+        updateProgress();
+        renderSessions();
+        return;
+      }
+      const confSel = e.target.closest('.session-conf');
+      if (confSel) {
+        state.confidence[confSel.dataset.confId] = confSel.value;
+        saveState();
+        updateProgress();
+        renderSessions();
+      }
+    });
+
+    sc.addEventListener('input', (e) => {
+      const ta = e.target.closest('.session-note');
+      if (!ta) return;
+      state.notes[ta.dataset.noteId] = ta.value;
+      saveState();
+    });
+
+    sc.addEventListener('click', (e) => {
+      const expBtn = e.target.closest('.btn-expand');
+      if (expBtn) {
+        const id = expBtn.dataset.expandId;
+        state.expanded[id] = !state.expanded[id];
+        renderSessions();
+        return;
+      }
+      const ansBtn = e.target.closest('.btn-toggle-ans');
+      if (ansBtn) {
+        const key = ansBtn.dataset.toggleAns;
+        state.revealedAns[key] = !state.revealedAns[key];
+        renderSessions();
+        return;
+      }
+      const copyPromptBtn = e.target.closest('.btn-copy-prompt');
+      if (copyPromptBtn) {
+        const s = SESSIONS.find(x => x.id === copyPromptBtn.dataset.copyPrompt);
+        if (s) copyText(buildGeminiPrompt(s), 'Guided Learning prompt copied — paste in Gemini (Tools → Guided Learning)!');
+        return;
+      }
+      const coachBtn = e.target.closest('.btn-open-coach');
+      if (coachBtn) {
+        openGeminiCoach(coachBtn.dataset.openCoach);
+      }
+    });
+
+    // Company search & filters
+    document.getElementById('company-search').addEventListener('input', (e) => {
+      state.companySearch = e.target.value;
+      renderCompanies();
+    });
+    document.getElementById('company-tier-filter').addEventListener('change', (e) => {
+      state.companyTier = e.target.value;
+      renderCompanies();
+    });
+    document.getElementById('companies-container').addEventListener('change', (e) => {
+      const sel = e.target.closest('.company-status');
+      if (!sel) return;
+      state.companyStatus[sel.dataset.companyId] = sel.value;
+      saveState();
+      renderCompanies();
+    });
+
+    // Copy scripts
+    document.querySelectorAll('.btn-copy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.copyTarget);
+        if (target) copyText(target.textContent.trim(), 'Script copied to clipboard');
+      });
+    });
+
+    // Export text summary
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const doneAll = SESSIONS.filter(s => state.completed[s.id]).length;
+      const readyCount = SESSIONS.filter(s => state.confidence[s.id] === 'ready').length;
+      const shakyList = SESSIONS.filter(s => state.confidence[s.id] === 'shaky' || state.confidence[s.id] === 'review').map(s => `- ${s.title} (${state.confidence[s.id]})`);
+      const activeApps = COMPANIES.filter(c => state.companyStatus[c.id] && state.companyStatus[c.id] !== 'Not Applied')
+        .map(c => `- ${c.name}: ${state.companyStatus[c.id]}`);
+      const summary = [
+        `6-Week SWE Prep Progress (${doneAll}/${SESSIONS.length} completed · ${readyCount} Interview Ready):`,
+        shakyList.length ? '\nWeak Spots to Review:\n' + shakyList.join('\n') : '\nWeak Spots to Review: None flagged',
+        activeApps.length ? '\nActive Applications:\n' + activeApps.join('\n') : '\nActive Applications: None logged yet'
+      ].join('\n');
+      copyText(summary, 'Progress summary copied to clipboard');
+    });
+
+    // JSON Backup Save & Load
+    document.getElementById('btn-backup-save').addEventListener('click', () => {
+      const payload = JSON.stringify({
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        completed: state.completed,
+        confidence: state.confidence,
+        notes: state.notes,
+        companyStatus: state.companyStatus
+      }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'swe-prep-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup saved as swe-prep-backup.json');
+    });
+
+    const fileInput = document.getElementById('input-backup-file');
+    document.getElementById('btn-backup-load').addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (parsed && typeof parsed === 'object') {
+            state.completed = parsed.completed || {};
+            state.confidence = parsed.confidence || {};
+            state.notes = parsed.notes || {};
+            state.companyStatus = parsed.companyStatus || {};
+            saveState();
+            updateProgress();
+            renderSessions();
+            renderCompanies();
+            showToast('Backup restored successfully');
+          }
+        } catch (err) {
+          showToast('Invalid JSON backup file');
+        }
+        fileInput.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    // Gemini Coach modal controls
+    document.getElementById('btn-gemini-settings').addEventListener('click', () => openGeminiCoach(null));
+    document.getElementById('btn-gemini-close').addEventListener('click', () => {
+      const modal = document.getElementById('gemini-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    document.getElementById('btn-save-key').addEventListener('click', () => {
+      const key = document.getElementById('gemini-api-key').value.trim();
+      state.geminiKey = key;
+      try {
+        if (key) localStorage.setItem(API_KEY_STORAGE, key);
+        else localStorage.removeItem(API_KEY_STORAGE);
+      } catch (e) {}
+      showToast(key ? 'Gemini API key saved locally' : 'Gemini API key cleared');
+    });
+    document.getElementById('btn-copy-modal-prompt').addEventListener('click', () => {
+      copyText(buildGeminiPrompt(state.activeCoachSession), 'Guided Learning prompt copied — paste in Gemini (Tools → Guided Learning)!');
+    });
+    document.getElementById('btn-gemini-send').addEventListener('click', sendGeminiMessage);
+    document.getElementById('gemini-user-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendGeminiMessage();
+      }
+    });
+
+    // Google Sheets Sync modal controls
+    const syncModal = document.getElementById('sync-modal');
+    document.getElementById('btn-sheet-sync').addEventListener('click', () => {
+      document.getElementById('sync-url-input').value = state.syncUrl;
+      document.getElementById('sync-token-input').value = state.syncToken;
+      syncModal.classList.remove('hidden');
+      syncModal.classList.add('flex');
+    });
+    document.getElementById('btn-sync-close').addEventListener('click', () => {
+      syncModal.classList.add('hidden');
+      syncModal.classList.remove('flex');
+    });
+    document.getElementById('btn-copy-apps-script').addEventListener('click', () => {
+      const codeEl = document.getElementById('apps-script-code');
+      if (codeEl) copyText(codeEl.textContent, 'Apps Script code copied!');
+    });
+    document.getElementById('btn-sync-save-cfg').addEventListener('click', () => {
+      const url = document.getElementById('sync-url-input').value.trim();
+      const token = document.getElementById('sync-token-input').value.trim();
+      state.syncUrl = url;
+      state.syncToken = token;
+      try {
+        if (url) localStorage.setItem(SYNC_CFG_STORAGE, JSON.stringify({ url, token }));
+        else localStorage.removeItem(SYNC_CFG_STORAGE);
+      } catch (e) {}
+      if (url) {
+        pullFromSheet(false);
+      } else {
+        setSyncIndicator('local', 'Not connected · Saving locally in browser');
+        showToast('Sheet Sync disconnected');
+      }
+    });
+    document.getElementById('btn-sync-pull').addEventListener('click', () => pullFromSheet(false));
+    document.getElementById('btn-sync-push').addEventListener('click', () => pushToSheet(false));
+
+    // Reset modal
+    const modal = document.getElementById('reset-modal');
+    document.getElementById('btn-reset-open').addEventListener('click', () => {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+    document.getElementById('btn-reset-cancel').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+      state.completed = {};
+      state.confidence = {};
+      state.notes = {};
+      state.companyStatus = {};
+      saveState();
+      updateProgress();
+      renderSessions();
+      renderCompanies();
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      showToast('All progress reset');
+    });
+
+    // Password-Protected AES-256-GCM HTML Export
+    const lockModal = document.getElementById('lock-export-modal');
+    const lockPw1 = document.getElementById('input-lock-pw');
+    const lockPw2 = document.getElementById('input-lock-pw2');
+    const lockMsg = document.getElementById('lock-export-msg');
+
+    function closeLockModal() {
+      lockModal.classList.add('hidden');
+      lockModal.classList.remove('flex');
+      lockPw1.value = '';
+      lockPw2.value = '';
+      lockMsg.classList.add('hidden');
+      lockMsg.textContent = '';
+    }
+
+    document.getElementById('btn-lock-export').addEventListener('click', () => {
+      lockModal.classList.remove('hidden');
+      lockModal.classList.add('flex');
+      lockPw1.focus();
+    });
+    document.getElementById('btn-lock-close').addEventListener('click', closeLockModal);
+    document.getElementById('btn-lock-cancel').addEventListener('click', closeLockModal);
+
+    function bytesToB64(bytes) {
+      let bin = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }
+
+    async function buildLockedHtml(password) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('Browser Web Crypto API is unavailable in this context.');
+      }
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('head style').forEach(st => {
+        if (st.id !== 'app-base-style') st.remove();
+      });
+      ['sessions-container', 'companies-container', 'coach-log'].forEach(id => {
+        const el = clone.querySelector('#' + id);
+        if (el) el.innerHTML = '';
+      });
+      ['gemini-modal', 'sync-modal', 'reset-modal', 'lock-export-modal'].forEach(id => {
+        const el = clone.querySelector('#' + id);
+        if (el) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+      clone.querySelectorAll('input[type="password"]').forEach(inp => { inp.value = ''; inp.removeAttribute('value'); });
+      const plainHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+
+      const enc = new TextEncoder();
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+      const aesKey = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: salt, iterations: 200000, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt']
+      );
+      const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, aesKey, enc.encode(plainHtml));
+      const payload = JSON.stringify({
+        s: bytesToB64(salt),
+        i: bytesToB64(iv),
+        c: bytesToB64(new Uint8Array(cipherBuf))
+      });
+
+      const endScript = '<' + '/script>';
+      return [
+        '<!DOCTYPE html>',
+        '<html lang="en">',
+        '<head>',
+        '<meta charset="UTF-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
+        '<title>Login · 6-Week SWE Prep Hub</title>',
+        '<style>',
+        '*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Inter",Segoe UI,Roboto,sans-serif;color:#0f172a;padding:16px}',
+        '.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;max-width:380px;width:100%;box-shadow:0 10px 25px -5px rgba(15,23,42,.08)}',
+        'h1{margin:0;font-size:20px;font-weight:700}.sub{margin:6px 0 20px;font-size:13px;color:#475569;line-height:1.4}',
+        'label{display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:6px}',
+        'input[type=password]{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;outline:none}',
+        'input[type=password]:focus{border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.15)}',
+        '.row{display:flex;align-items:center;gap:8px;margin:12px 0 16px;font-size:12px;color:#475569}',
+        'button{width:100%;padding:10px 14px;border:0;border-radius:10px;background:#0f172a;color:#fff;font-size:14px;font-weight:600;cursor:pointer}',
+        'button:hover{background:#1e293b}button:disabled{opacity:.6;cursor:not-allowed}',
+        '.err{margin-top:12px;font-size:12px;color:#dc2626;display:none}',
+        '</style>',
+        '</head>',
+        '<body>',
+        '<div class="card">',
+        '<h1>6-Week SWE Prep Hub</h1>',
+        '<p class="sub">This tracker is password-protected. Enter your password to unlock.</p>',
+        '<form id="unlock-form">',
+        '<label for="pw">Password</label>',
+        '<input id="pw" type="password" required autocomplete="current-password" placeholder="Enter password" autofocus>',
+        '<label class="row"><input id="rem" type="checkbox" checked> Remember on this device</label>',
+        '<button id="btn" type="submit">Unlock Tracker</button>',
+        '<p id="err" class="err"></p>',
+        '</form>',
+        '</div>',
+        '<script>',
+        'const PAYLOAD=' + payload + ';',
+        'const REM_KEY="swe_prep_hub_unlock_pw_v1";',
+        'function b64ToBytes(b){const s=atob(b);const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}',
+        'async function unlock(pw,save){',
+        '  const btn=document.getElementById("btn"),err=document.getElementById("err");',
+        '  err.style.display="none";btn.disabled=true;btn.textContent="Unlocking...";',
+        '  try{',
+        '    const enc=new TextEncoder();',
+        '    const baseKey=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]);',
+        '    const aesKey=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64ToBytes(PAYLOAD.s),iterations:200000,hash:"SHA-256"},baseKey,{name:"AES-GCM",length:256},false,["decrypt"]);',
+        '    const buf=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64ToBytes(PAYLOAD.i)},aesKey,b64ToBytes(PAYLOAD.c));',
+        '    const html=new TextDecoder().decode(buf);',
+        '    try{if(save)localStorage.setItem(REM_KEY,pw);else localStorage.removeItem(REM_KEY);}catch(e){}',
+        '    document.open();document.write(html);document.close();',
+        '  }catch(e){',
+        '    try{localStorage.removeItem(REM_KEY);}catch(_){}',
+        '    err.textContent="Incorrect password. Please try again.";err.style.display="block";',
+        '    btn.disabled=false;btn.textContent="Unlock Tracker";',
+        '  }',
+        '}',
+        'document.getElementById("unlock-form").addEventListener("submit",function(e){',
+        '  e.preventDefault();',
+        '  unlock(document.getElementById("pw").value,document.getElementById("rem").checked);',
+        '});',
+        'try{const saved=localStorage.getItem(REM_KEY);if(saved)unlock(saved,true);}catch(e){}',
+        endScript,
+        '</body>',
+        '</html>'
+      ].join('\n');
+    }
+
+    document.getElementById('btn-lock-download').addEventListener('click', async () => {
+      const p1 = lockPw1.value;
+      const p2 = lockPw2.value;
+      lockMsg.classList.remove('hidden', 'text-emerald-700', 'text-rose-600');
+      if (!p1 || p1.length < 4) {
+        lockMsg.textContent = 'Please enter a password of at least 4 characters.';
+        lockMsg.classList.add('text-rose-600');
+        return;
+      }
+      if (p1 !== p2) {
+        lockMsg.textContent = 'Passwords do not match.';
+        lockMsg.classList.add('text-rose-600');
+        return;
+      }
+      const btn = document.getElementById('btn-lock-download');
+      btn.disabled = true;
+      btn.textContent = 'Encrypting...';
+      try {
+        const lockedHtml = await buildLockedHtml(p1);
+        const blob = new Blob([lockedHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        lockMsg.textContent = 'Downloaded encrypted index.html! Upload it to your public GitHub Pages repo.';
+        lockMsg.classList.add('text-emerald-700');
+        showToast('Encrypted index.html downloaded');
+      } catch (err) {
+        lockMsg.textContent = 'Encryption failed: ' + err.message;
+        lockMsg.classList.add('text-rose-600');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Download Locked index.html';
+      }
+    });
+  }
+
+  // Built-in Login Gate
+  function showApp() {
+    document.getElementById('auth-gate').classList.add('hidden');
+    document.getElementById('app-shell').classList.remove('hidden');
+  }
+
+  function showLogin() {
+    document.getElementById('app-shell').classList.add('hidden');
+    document.getElementById('auth-gate').classList.remove('hidden');
+    const pw = document.getElementById('auth-password');
+    if (pw) { pw.value = ''; pw.focus(); }
+  }
+
+  function initAuth() {
+    const form = document.getElementById('auth-form');
+    const pwInput = document.getElementById('auth-password');
+    const remInput = document.getElementById('auth-remember');
+    const errEl = document.getElementById('auth-error');
+
+    let isUnlocked = false;
+    try {
+      isUnlocked = localStorage.getItem(AUTH_STORAGE_KEY) === '1' || sessionStorage.getItem(AUTH_STORAGE_KEY) === '1';
+    } catch (e) {}
+
+    if (isUnlocked) {
+      showApp();
+    } else {
+      showLogin();
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errEl.classList.add('hidden');
+      if (pwInput.value === APP_PASSWORD) {
+        try {
+          if (remInput.checked) localStorage.setItem(AUTH_STORAGE_KEY, '1');
+          else sessionStorage.setItem(AUTH_STORAGE_KEY, '1');
+        } catch (err) {}
+        pwInput.value = '';
+        showApp();
+      } else {
+        errEl.textContent = 'Incorrect password. Please try again.';
+        errEl.classList.remove('hidden');
+        pwInput.select();
+      }
+    });
+
+    document.getElementById('btn-sign-out').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+        sessionStorage.removeItem(AUTH_STORAGE_KEY);
+      } catch (e) {}
+      showLogin();
+    });
+  }
+
+  initAuth();
+  loadState();
+  bindEvents();
+  updateProgress();
+  renderSessions();
+  renderCompanies();
+})();
+</script>
+</body>
+</html>
